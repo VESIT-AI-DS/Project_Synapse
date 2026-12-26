@@ -1,7 +1,12 @@
+import { useState } from "react";
 import homeLogo from "../assets/images/home_logo.png";
 import { ProjectTable } from "../components";
+import { dbs } from "../db/data";
 
 export default function Home() {
+  // Latest year by default; shared by the banner and the project table
+  const [selectedYear, setSelectedYear] = useState<string>(Object.keys(dbs).sort().reverse()[0]);
+
   return (
     <div className="pt-16">
       {/* Hero Section */}
@@ -27,7 +32,7 @@ export default function Home() {
           {/* Project Synapse Section */}
           <div className="mb-16 md:mb-20">
             <p className="text-5xl md:text-7xl font-bold text-yellow-500  mb-3">Project Synapse</p>
-            <p className="text-slate-600 text-lg md:text-xl font-medium">BE Major Projects, Academic Year 2023-24</p>
+            <p className="text-slate-600 text-lg md:text-xl font-medium">BE Major Projects, Academic Year {selectedYear}</p>
           </div>
 
           {/* Animated Robot */}
@@ -42,7 +47,7 @@ export default function Home() {
 
       {/* Projects Section */}
       <div className="bg-white">
-        <ProjectTable />
+        <ProjectTable selectedYear={selectedYear} onYearChange={setSelectedYear} />
       </div>
     </div>
   );

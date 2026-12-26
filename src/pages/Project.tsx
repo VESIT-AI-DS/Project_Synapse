@@ -21,12 +21,6 @@ interface ProjectData {
   sdg_goals?: string[];
   "Research Paper Doc"?: string;
   "Fundings Received"?: boolean;
-  "member1 photo"?: string;
-  "member2 photo"?: string;
-  "member3 photo"?: string;
-  "member4 photo"?: string;
-  "guide photo"?: string;
-  "coguide photo"?: string;
 }
 
 interface ProjectInfo {
@@ -41,9 +35,6 @@ interface ProjectInfo {
   "Demo Video Link": string;
   "Project Domain": string;
   Year: string;
-  Photos: string[];
-  "Guide Photo": string;
-  "Co-guide Photo": string;
   "SDG Goals"?: string[];
 }
 
@@ -87,9 +78,6 @@ export default function Project() {
     "Demo Video Link": "",
     "Project Domain": "Project Domain",
     Year: year || "",
-    Photos: [],
-    "Guide Photo": "",
-    "Co-guide Photo": "",
     "SDG Goals": [],
   };
 
@@ -109,11 +97,6 @@ export default function Project() {
         "Demo Video Link": projectData.demo,
         "Project Domain": projectData.domain,
         Year: year || "",
-        Photos: [projectData["member1 photo"], projectData["member2 photo"], projectData["member3 photo"], projectData["member4 photo"]].filter(
-          (photo): photo is string => Boolean(photo),
-        ),
-        "Guide Photo": projectData["guide photo"] || "",
-        "Co-guide Photo": projectData["coguide photo"] || "",
         "SDG Goals": projectData.sdg_goals || [],
       }
     : defaultProjectInfo;
@@ -127,8 +110,6 @@ export default function Project() {
   }, [projectData, navigate]);
 
   const teamInfo = [projectInfo["Guide"], projectInfo["Co-guide"]].filter(Boolean).concat(projectInfo["Team Members"]);
-
-  const teamPhotos = [projectInfo["Guide Photo"], projectInfo["Co-guide Photo"]].filter(Boolean).concat(projectInfo["Photos"]);
 
   return (
     <div className="min-h-screen">
@@ -218,9 +199,6 @@ export default function Project() {
                 guide={projectInfo["Guide"]}
                 coguide={projectInfo["Co-guide"]}
                 members={projectInfo["Team Members"]}
-                guidePhoto={projectInfo["Guide Photo"]}
-                coguidePhoto={projectInfo["Co-guide Photo"]}
-                memberPhotos={projectInfo["Photos"]}
               />
             </div>
           </div>

@@ -1,4 +1,366 @@
 {
   "D16ADA": [],
-  "D16ADB": []
+  "D16ADB": [
+    {
+      "grpno": 1,
+      "title": "SAR-Based Object Detection and Colorization System",
+      "member1": "Aditya Santosh",
+      "member2": "Pushpender Choudhary",
+      "member3": "Nishant Gosavi",
+      "member4": "Swaraj Pendhare",
+      "guide": "Dr. Anjali Yeole",
+      "coguide": "",
+      "description": "This project develops a two-component framework for Synthetic Aperture Radar (SAR) imagery, which can observe the earth at night and through cloud cover, making it valuable for maritime and coastal monitoring. SAR intensity reflects microwave backscatter and surface geometry rather than visible colour, so raw SAR images are hard for people to interpret. The project addresses this in two ways: it converts SAR into an optical-style image for visual interpretation, and it detects ships directly in SAR imagery for automated surveillance.\n\nThe first component is a segmentation-guided SAR-to-optical colourization model, Seg-CycleGAN. It uses ResNet-9-block generators in both directions, with a PatchGAN discriminator for each direction, and is trained on the paired QXS-SAROPT dataset, which contains 20,000 co-registered SAR and optical patches from three port cities. The generator is trained with four objectives: an adversarial loss, a cycle-consistency loss, a paired L1 pixel loss, and a semantic-consistency loss. The semantic loss uses a frozen SegFormer MiT-B2 segmenter applied to the generated image, encouraging the output to keep the land-cover structure of the target scene. The model is trained for 110 epochs at 256 by 256 resolution.\n\nThe second component is a ship detector. YOLOv8m, pretrained on COCO, is fine-tuned for a single ship class on the HRSID dataset, which contains 5,604 high-resolution SAR chips and 16,951 ship instances. The detector runs at 640 by 640 resolution and is trained for 100 epochs with AdamW and a cosine learning-rate schedule.\n\nThe two components take the same SAR input but are trained and evaluated independently, because they use different datasets, ground truth and metrics. Colourization is judged against paired optical references, and detection is judged against bounding-box annotations. Separate evaluation isolates the performance of each component rather than attributing a joint result to either. The system does not yet feed colourized imagery into the detector, so no joint performance is claimed.\n\nOn the held-out QXS-SAROPT test split, Seg-CycleGAN achieves a PSNR of 16.6 dB, an SSIM of 0.33, an LPIPS of 0.53, an FID of 93.3 and a mean absolute colour error (MACE) of 13.2. On the independent SAR2Opt dataset, which comes from a different sensor, performance drops to a PSNR of 13.8 dB and an FID of 177.8, indicating a measurable cross-sensor domain gap. Qualitative examples show coherent colour fields, visible water and built-up regions, and preservation of major spatial structures. Colourization fidelity is moderate, and the results are not yet compared against contemporary SAR-to-optical models.\n\nOn the reported HRSID validation split, YOLOv8m achieves an mAP@0.5 of 0.92, an mAP@0.5:0.95 of 0.70, a precision of 0.92 and a recall of 0.85. Because these figures come from the validation split rather than a held-out test set, they should be read as an upper bound on held-out performance.\n\nThe project contributes a practical two-component pipeline that transforms SAR imagery into an interpretable optical-style view and provides automated vessel detection from the same input. Its main limitations are the absence of baseline comparisons with other SAR-to-optical methods, the lack of ablations for individual loss terms, and the validation-only detection results. Future work will expand the colourization training data, improve cross-sensor robustness, and evaluate whether colourized imagery improves downstream detection in an end-to-end cascade.",
+      "github": "https://github.com/pushpendar881/sar_optical_webapp",
+      "ppt": "https://drive.google.com/file/d/1H0ikawDVVnaqoNdQRvZWzCb_dHKAYhsy/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/gASbrAKjktA",
+      "domain": "Deep Learning",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 11",
+        "SDG 13",
+        "SDG 14"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 2,
+      "title": "Sustainability Stress Index for Urban, Climatic and Environmental Risk Assessment",
+      "member1": "Yash Badhe",
+      "member2": "Anuj Dalal",
+      "member3": "Ishika Dumbre",
+      "member4": "Aryan Ghanwat",
+      "guide": "Dr. Kanchan Chavan",
+      "coguide": "",
+      "description": "Urban environmental risk assessment remains fragmented across individual domains. Meteorological frameworks focus on atmospheric extremes while overlooking urban morphology, whereas conventional urban planning indices emphasize static infrastructure and social vulnerability without adequately accounting for dynamic climate variability. Consequently, existing approaches often fail to capture how multiple environmental hazards interact non-linearly within dense, impervious urban environments.\n\nThis project introduces the Sustainability Stress Index (SSI), a unified, spatially explicit multi-hazard framework integrating Earth observation data, climate reanalysis, and urban built-environment analytics. The framework examines 334,332 spatio-temporal hexagonal cells using Uber H3 Resolution 8 (approximately 0.74 km²), monitored continuously over 36 months (2020–2022) across seven contrasting Indian metropolitan regions: Bikaner, Coimbatore, Delhi, Hyderabad, Indore, Kolkata, and Mumbai.\n\nThe model incorporates five major environmental stress drivers: physiological thermal stress through ECMWF ERA5 Heat Index, hydrological deficit through Climatic Water Deficit, vegetation degradation through Sentinel-2 NDVI, atmospheric pollution through Copernicus CAMS PM2.5, and built-environment exposure using GHSL impervious surfaces and OpenStreetMap building and road networks. To capture interactions between simultaneous hazards, the framework introduces a smooth asymptotic bivariate joint-tail hazard amplifier (γ = 0.30, q = 0.90), identifying a 25.3% escalation in compound stress during concurrent extremes while avoiding artificial score saturation.\n\nUnsupervised K-means clustering identifies six stable urban environmental stress archetypes across the seven metropolitan regions, enabling comparative assessment and targeted municipal interventions. An extensive eight-part validation framework demonstrates strong indicator independence (VIF less than 1.12), significant cross-city differentiation (F = 6,888, p less than 10⁻¹⁵), and alignment with documented historical disasters. These include the Spring 2022 Northwest India heatwave, which recorded a 96.5% alert rate in Bikaner, and the October 2021 Hyderabad flash floods, which achieved a 100% alert rate. Furthermore, spatial prioritization demonstrates over 94% rank consistency across Equal, Entropy, CRITIC, and PCA weighting approaches.\n\nBuilding upon this diagnostic framework, the project develops a temporal Machine Learning-based Early Warning System (EWS) using cost-sensitive Histogram Gradient Boosting. The system provides a 30-day forward prediction window to support proactive municipal decision-making and climate adaptation measures, including IMD Heat Action Plans and CAQM GRAP interventions. Evaluation on held-out out-of-time test sets achieves PR-AUC scores ranging from 0.86 to 0.99 across major metropolitan centres.\n\nBy integrating climate dynamics, physical urban exposure, and predictive machine learning, SSI addresses the limitations of conventional single-domain risk assessment approaches. The proposed framework provides a scalable and data-driven foundation for identifying vulnerable urban regions, prioritizing interventions, and strengthening compound climate resilience across rapidly urbanizing landscapes in the Global South.",
+      "github": "https://github.com/AryanGG/Compound-Sustainability-Stress-Modeling.git",
+      "ppt": "https://drive.google.com/file/d/1vYde-4NSrrfyaNjZAK5QWpjaIkKaAZHd/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/01uoPmXTie4",
+      "domain": "Explainable AI",
+      "sdg_goals": [
+        "SDG 11",
+        "SDG 13",
+        "SDG 3",
+        "SDG 6",
+        "SDG 15",
+        "SDG 9",
+        "SDG 7",
+        "SDG 12",
+        "SDG 17"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 3,
+      "title": "Deep Temporal Video Super Resolution Network",
+      "member1": "Saurabh Sarode",
+      "member2": "Dhruv Shetty",
+      "member3": "Ryan Sumithra",
+      "member4": "Anirudha Varshney",
+      "guide": "Dr. Sangeeta Oswal",
+      "coguide": "",
+      "description": "While one-step diffusion models speed up video super-resolution (VSR) by cutting out repetitive sampling, their underlying Diffusion Transformer (DiT) architecture is still computationally heavy when processing dense video data. TRaM-VSR addresses this with importance-aware token routing. They use planned layer intervals, important tokens stay as it is as local stream and the remaining tokens are pooled into a compact global stream. While studying this design, we noticed that pooling by sequence adjacency can by algorithm combine tokens from unrelated spatial positions. This paper is a small exploration of an alternative that avoids this. We present Merge-Along-Time (MAT), a variant of the global-stream construction that groups dropped tokens by shared spatial position across frame groups, so that every merged token comes from a single spatial location. For 3D rotary embeddings, the merge tokens receive a rotary feature that is meaned over temporal dimension. We do not aim to replace or outperform TRaM-VSR. In our experiments, with a modest training setup, MAT stays reasonably close to TRaM-VSR in PSNR and SSIM but trails it on perceptual metrics. We report this result as it is, discuss possible causes, including the limits of our training, and outline what remains to be tested.",
+      "github": "https://github.com/shiro-r301/MajorProject_VSR",
+      "ppt": "https://drive.google.com/file/d/1UB-vkoBC02G0icSlPmbAyFZAGMCRcJ5Q/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/H4ieQpAqwtw",
+      "domain": "Deep Learning",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 12",
+        "SDG 10"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 4,
+      "title": "Adaptive ML Pipeline - An Adaptive Decision-Driven Framework for Automated Machine Learning Workflows",
+      "member1": "Samarth Adsare",
+      "member2": "Ojas Godambe",
+      "member3": "Kinnshuk Bhaduri",
+      "member4": "Sarvesh Rakte",
+      "guide": "Mr. Amit Singh",
+      "coguide": "",
+      "description": "Automated Machine Learning or AutoML seeks to cut the effort that data scientists normally spend on building machine‑learning models. AutoML tackles tasks such as data cleaning choosing the algorithm tuning hyper‑parameters and evaluating results.\n\nWe investigated whether Large Language Models or LLMs can serve as AutoML engines. When given a tabular dataset and a prediction task LLMs would write a full executable scikit‑learn pipeline.\n\nImportantly this work tackles a key question for trustworthy AI. If we condition LLMs on the meta‑features of a dataset and ask LLMs to explain every modelling choice will the resulting pipelines be accurate and also demonstrably faithful to the explanations LLMs provide?\n\nTo answer this we designed a system that uses three prompting conditions each providing information. B0, the condition gives only the prediction task. B1, the schema condition adds column names and a few sample rows. B2, the meta‑feature‑guided condition that we propose supplies a profile of dataset meta‑features such as missingness, skewness, outlier ratios, class imbalance, feature correlations and landmarking probe scores. B2 also includes a rule‑book that maps each statistic to a preprocessing step and a mandatory machine‑checkable reasoning trace.\n\nAfter LLMs generate a pipeline we run it in a sandbox. we score the results. If the pipeline fails we feed the error back to LLMs so that the model can repair the code in the next attempt.\n\nThe main research contribution is a mechanism that mechanically verifies that the reasoning and the code match. we parse the plan that LLMs state into a Reasoning Intermediate Representation or RIR a collection of checkable claims. We also analyzed the generated source code with Python’s syntax tree to produce a Program Intermediate Representation or PIR which lists the classes, columns and transformations that the code really uses.\n\nA verifier then checks whether the claims in RIR match the code in PIR. If the reasoning cannot be proved true we flag that run as unfaithful and discard it. This gives a trustworthiness guarantee that accuracy alone cannot provide.\n\nWe build the platform as a microservice architecture. It includes registration, meta‑feature extraction, queued generation with a background worker and an analysis service that sits behind a single gateway. We also provide a streamlit web interface for use.\n\nWe organize experiments as sweeps over datasets prompting conditions, models and random seeds. The analysis layer then answers five research questions: accuracy, failure modes, refinement effort, model comparison and how dataset size affects performance. We also perform statistical‑significance testing.\n\nAn honest empirical finding frames this work: across datasets the three prompting conditions produce similar predictive accuracy. However the meta‑feature‑guided condition costs more tokens. Therefore the real value of my approach is not accuracy but verifiable transparency. It lets us mechanically audit whether an autonomous AI system did what it claimed it did.\n\nAs LLMs take on consequential engineering tasks reasoning–code verification offers a practical route to accountable trustworthy automation.\n\nThe system does not depend on a provider. We ran it on LLMs through an OpenAI‑compatible interface. I release it under an open‑source license and We archive a DOI to support reproducibility.",
+      "github": "https://github.com/Major-Proj-AutoML",
+      "ppt": "https://drive.google.com/file/d/1UVFhJ2UujnnRHVVnusyLKSpwJJr7EU6d/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/vdR688xIjpY",
+      "domain": "LLM Application",
+      "sdg_goals": [
+        "SDG 4",
+        "SDG 8",
+        "SDG 9",
+        "SDG 12"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 5,
+      "title": "Agentic Multi-modal Forensic Intelligence (AMFI) for Automated Investigations",
+      "member1": "Chaitanya Moharil",
+      "member2": "Keerthana Nair",
+      "member3": "Nikunja Sonawane",
+      "member4": "Shreya Yadav",
+      "guide": "Mr. Ajinkya Valanjoo",
+      "coguide": "",
+      "description": "Digital forensic investigations involve the examination of heterogeneous digital evidence, including textual records, images, videos, structured logs, and other digital artefacts. The increasing diversity of digital evidence makes independent analysis of individual sources challenging, particularly when investigators need to correlate findings, maintain evidence traceability, and generate comprehensive investigation reports. Conventional approaches often require separate tools and manual analysis for different evidence formats, resulting in fragmented workflows and increased investigative effort. To address these challenges, this project presents AMFI: An Agentic Multi-Modal Framework for Explainable Digital Forensic Investigation, a modular framework designed to coordinate specialized analysis agents within a structured and provenance-aware forensic workflow.\n\nThe proposed framework integrates evidence ingestion, integrity verification, task decomposition, intelligent analysis, and report generation. During evidence ingestion, SHA-256 hashing is employed to generate cryptographic digests for integrity verification, while MinIO provides object storage and PostgreSQL maintains structured evidence metadata. Celery supports asynchronous task execution to facilitate the processing of investigation requests. The investigation workflow begins with a natural-language query from the investigator, which is transformed into structured task contracts through a Task Translation Agent (TTA). A deterministic routing mechanism subsequently dispatches tasks to appropriate specialized agents based on their requirements and supported evidence modalities.\n\nThe framework incorporates multiple analysis modules, including a Text Agent utilizing PageIndex-based document retrieval, a Video Agent employing frame extraction and vision-language models such as CLIP and LLaVA, a Coder Agent for analysing structured data, logs, and code-oriented artefacts, and a Biometric Agent based on InsightFace and ArcFace embeddings for facial feature comparison. The outputs generated by these agents are intended to be consolidated through a multimodal fusion component, with relevant evidence references and provenance information supporting the interpretation of findings. A reporting component organizes the analysis results into structured investigation reports, facilitating review and interpretation by investigators.\n\nThe implementation and evaluation emphasize modular functionality, deterministic task routing, evidence integrity verification, and the behaviour of individual analysis components. Particular attention is given to biometric face comparison, including similarity-based matching and evaluation under varying image degradation conditions. The evaluation also considers the limitations of individual modules and the challenges associated with processing heterogeneous evidence. Rather than assuming uniform performance across all modalities, the framework distinguishes implemented functionality from components requiring further validation.\n\nAMFI aims to provide an extensible and explainable approach to digital forensic investigation by integrating specialized processing capabilities into a common workflow. It is intended to assist investigators in organizing, analysing, and reviewing digital evidence. However, model-generated findings require human verification and do not independently establish evidence authenticity or legal admissibility.",
+      "github": "https://github.com/ChaitanyaMoharil/intelligent-digital-forensics",
+      "ppt": "https://drive.google.com/file/d/1O2_DmZ8NgFtchu38LLQkL7_uxYQXNhNE/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/f0DuFy10j5Y",
+      "domain": "Digital Forensics & Multimodal AI",
+      "sdg_goals": [
+        "SDG 4",
+        "SDG 9",
+        "SDG 8"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 6,
+      "title": "ForenX-Net: Forensic Explainable Multi-Task System",
+      "member1": "Aditi Joshi",
+      "member2": "Laukik Khade",
+      "member3": "Palak Kukreja",
+      "member4": "Shweta Saw",
+      "guide": "Mrs. Neeta Chavan",
+      "coguide": "",
+      "description": "The rapid development of image editing software, generative intelligence and image-processing platforms has made digital image manipulation much easier to do and harder to spot just by looking at the images. Because of this, modern image forensics needs to rely on more than visual checks. It must include a range of evidence types such as signs of manipulation, spatial inconsistencies, file metadata and camera-specific features. This project introduces ForenX-Net: Forensic Explainable Multi-Task System, a -module deep-learning framework that analyzes digital images by doing forgery classification, tampering localization, EXIF metadata analysis, source-camera identification and explainable forensic visualization.\nThe image classification module divides images into four categories: Copy-Move, Splicing and AI-Generated. To test this, a custom dataset of 20,000 images was used. Among the models tested, EfficientNet-B0 performed the best, achieving a held-out test accuracy of 88.49\nThe metadata analysis module handled 5,600 images from the NAT and FLAT subsets of the VISION-derived dataset. It successfully extracted EXIF metadata from all the images, achieving a 100\nThe system also includes Grad-CAM-based explanations and an evidence-fusion module. These components combine outputs from classification, localization, metadata analysis and camera identification to form a forensic assessment. In summary, ForenX-Net offers a strategy for digital image forensics by bringing together several analysis methods instead of depending on just one detection signal. The framework is meant to support image review. However, further improvements are needed in model generalization, evaluation of localization and better integration of forensic evidence.",
+      "github": "https://github.com/shwetasaw24/ForenX_Net",
+      "ppt": "https://drive.google.com/file/d/1uahhaz3qpuh0DpqbbaSdItoRL31aYd76/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/BUpPE8JKO5o",
+      "domain": "Deep Learning",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 7,
+      "title": "A Unified Multimodal Local Inference Ecosystem for Android",
+      "member1": "Sundaram Krishnan",
+      "member2": "Jayesh Fatnani",
+      "member3": "Hiren Motwani",
+      "member4": "Tanisha Dembla",
+      "guide": "Dr. Smita Mane",
+      "coguide": "",
+      "description": "Cloud-hosted AI services can run large language models, but they depend on network connectivity, add per-query cost and send user data to remote servers. On-device inference keeps data local and works offline, but mobile hardware limits compute, memory, latency and energy. This project presents InferCore, a modular Android system that combines quantized local LLM inference with document retrieval, local image understanding and tool-based device actions, all running on the phone's CPU without cloud inference.\n\nThe local inference path uses Qwen 2.5 1.5B Instruct in GGUF Q4_K_M format, executed through llama.cpp. It is integrated with a Kotlin and Jetpack Compose application through native C/C++ components, the Android NDK and JNI. The system is organised into four layers: input processing, retrieval, inference and agentic orchestration. Separate CPU thread pools handle prompt prefill, token generation and image encoding, and key/value-cache management is transactional.\n\nSmall local models have fixed knowledge and hallucinate more than large cloud models, so InferCore adds a local Retrieval-Augmented Generation (RAG) pipeline. Documents (PDF, Markdown, text) are chunked and embedded on-device with EmbeddingGemma at 256 dimensions. Retrieval combines dense cosine similarity with BM25 lexical matching, applies selective content reduction to shorten the prompt, and produces answers with source citations. The index is stored as plain files on the device. Android actions such as opening settings or links are exposed through the same tool-calling interface.\n\nThe research focus is making RAG cheaper on a phone. Existing mobile RAG systems retrieve on every query, even when the question needs no document, and repeat the same work for repeated questions. InferCore addresses both with two mechanisms. The first is model-initiated, tool-gated retrieval: retrieval is exposed as a tool, and the already-loaded chat model decides whether to call it, so no second gating model is needed. The second is a bounded cache of retrieval results that reuses earlier passages for exact or semantically similar queries.\n\nA controlled benchmark on a Google Pixel 8 Pro and a Nothing Phone (2a) compared always-on RAG, tool-gated RAG and tool-gated RAG with caching. The tool gate skipped retrieval on 72% of queries, and the cache hit rate was 22%. Mean time-to-first-token was 600 ms, 500 ms and 475 ms, and mean end-to-end latency was 4.1 s, 3.5 s and 3.4 s for the three modes respectively. Mean energy per query fell from 11.2 J to 7.2 J to 6.2 J. A preliminary local inference measurement reached 9.74 tokens/s on the tested device.\n\nThe results show that retrieval policy and result reuse can meaningfully reduce the overhead of document-grounded assistance on mobile devices while keeping data private and the system usable offline. The evaluation is limited to two devices and one core model, no labelled vision-accuracy evaluation is claimed, and some engineering values need further reproducibility documentation. Future work includes deeper key/value-state reuse for retrieved context, GPU or NPU acceleration and larger-scale testing.\n\nKeywords: On-device AI, Android, LLM, RAG, hybrid retrieval, adaptive retrieval, tool calling, retrieval caching, llama.cpp, GGUF.",
+      "github": "https://github.com/sundaram123krishnan/InferCore",
+      "ppt": "https://drive.google.com/file/d/1X_WbO9N0DoqXVITOJe_iD1Qn_R2ldoOA/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/XWwOQhtksNA",
+      "domain": "On-Device AI",
+      "sdg_goals": [
+        "SDG 7",
+        "SDG 9"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 8,
+      "title": "STAR: Selective Token-Aware training for Recovery in Coding Agents",
+      "member1": "Manasi Ghalsasi",
+      "member2": "Chaitanya Medidar",
+      "member3": "Pouras Patil",
+      "member4": "Rushil Patil",
+      "guide": "Mr. Anil Ahir",
+      "coguide": "",
+      "description": "Coding agents powered by Large Language Models (LLMs) are increasingly being used to identify and fix software bugs by interacting with tools, executing code, analysing results, and correcting errors. However, conventional Supervised Fine-Tuning (SFT) treats all assistant responses equally, giving no special importance to the steps where an agent identifies and recovers from its own mistakes. This project proposes STAR (Execution-Grounded, Typed Recovery Supervision), a selective fine-tuning approach designed to improve how coding agents learn from failures. The system uses deterministic failure detectors to identify and classify errors from execution outputs and agent interaction histories. It then prioritises the recovery steps associated with verified failures during model training, ensuring that important corrective actions are not ignored. Other training tokens are selected using the loss scores of the frozen base model. The proposed approach incorporates a precision-based validation mechanism, where failure detectors are evaluated using human annotations before being allowed to influence training. The method is implemented by fine-tuning the Qwen3-8B model using Low-Rank Adaptation (LoRA) on SWE-Lego coding-agent trajectories. Its performance is compared against conventional all-token training and loss-based token selection. Experimental results demonstrate that STAR can selectively supervise recovery-related tokens while reducing the number of supervised tokens by approximately half compared to conventional training. The project explores a more structured, execution-grounded approach to training coding agents, with an emphasis on learning from mistakes and improving error-recovery behaviour.",
+      "github": "https://github.com/chaitanyamedidar/STAR",
+      "ppt": "https://drive.google.com/file/d/1MWOcLPETlEVXiYHmadzd8GjZchBwYA1J/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/8W4r7IKF1sw",
+      "domain": "LLM Fine-Tuning",
+      "sdg_goals": [
+        "SDG 4",
+        "SDG 9",
+        "SDG 13"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 9,
+      "title": "A Simulated Real-Time Adaptive IDS with XAI",
+      "member1": "Udayan Kundu",
+      "member2": "Sneha Gangwani",
+      "member3": "Mahi Raikwar",
+      "member4": "Shravani Bhole",
+      "guide": "Dr. Anjali Yeole",
+      "coguide": "",
+      "description": "Modern computer networks face increasingly sophisticated cyber threats, including Distributed Denial-of-Service (DDoS), botnets, brute-force attempts and web-based attacks. Traditional Intrusion Detection Systems (IDS) relying on static machine-learning models may struggle to identify unfamiliar attack patterns as network traffic evolves. Additionally, complex detection models often provide limited insight into the reasons behind their predictions, making security analysis and alert verification difficult. This project presents a simulated real-time adaptive and explainable Intrusion Detection System that integrates hybrid machine-learning detection, concept-drift monitoring, Explainable Artificial Intelligence (XAI) and a live network traffic monitoring pipeline.\nThe proposed framework uses a hybrid detection approach combining XGBoost, a supervised classification model trained on labelled network traffic, and Isolation Forest, an unsupervised anomaly detection model trained on benign traffic. Their predictions are combined using an OR-based fusion strategy, allowing a flow to be classified as malicious if either model identifies it as an attack. The system also incorporates ADWIN (Adaptive Windowing) to monitor changes in the stream of detection decisions and identify potential variations in alert behaviour. SHAP (SHapley Additive exPlanations) is integrated to provide feature-level explanations for XGBoost predictions, helping analysts understand the factors influencing individual detection results.\nThe development process involved multiple model iterations, with the initial V7 hybrid model exposing a significant performance paradox: despite reasonable aggregate precision, three attack classes recorded zero recall, while the benign false-positive rate approached 40%. The final V8 model introduced a revised training pool, mutual-information-based feature selection and decision-threshold calibration. On a matched held-out evaluation set of 22,382 flows from the CSE-CIC-IDS2018 dataset, V8 improved attack recall from 44.48% to 92.92%, F1-score from 57.06% to 93.10%, and ROC-AUC from 56.44% to 95.49%, while reducing the benign false-positive rate from 39.88% to 23.32%. However, three web-based attack classes lacked disjoint training examples, and Infiltration remained difficult to distinguish from benign traffic.\nFor live monitoring, Scapy captures network packets, which are grouped into bidirectional flows and converted into 25 flow-level features before being processed by the V8 detection engine. The resulting predictions, drift indicators, SHAP explanations and contextual insights from five rule-based agents are integrated through a FastAPI backend and displayed on a locally running React dashboard. Live testing and evaluation-harness validation demonstrated end-to-end pipeline operation and helped identify and correct implementation issues.\nThe framework demonstrates the integration of hybrid intrusion detection, monitoring and explainability within a unified prototype. Nevertheless, its limitations include elevated false-positive rates, near-identical flows across training and evaluation sets, limited live-traffic diversity, and unvalidated drift-triggered retraining. Future work will focus on chronological evaluation, broader traffic coverage, improved detection reliability and validated model adaptation.",
+      "github": "https://github.com/shravaniii29/Adaptive-IDS-with-XAI",
+      "ppt": "https://drive.google.com/file/d/1rrvpe52u9dss9kEEO3lVqL9L7l9IUYL7/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/pQ-HD46jRWU",
+      "domain": "Explainable AI & Cybersecurity",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 16",
+        "SDG 8"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 10,
+      "title": "AI-Powered Smart Shopping Assistant",
+      "member1": "Yash Lalwani",
+      "member2": "Mannat Tejwani",
+      "member3": "Aryan Nagdev",
+      "member4": "Mahima Kataria",
+      "guide": "Dr. Kanchan Chavan",
+      "coguide": "",
+      "description": "The rapid growth of e-commerce has provided consumers with access to a wide variety of products across multiple categories. However, finding suitable products based on individual preferences, budget limitations, intended usage, and specific product requirements can be time-consuming and challenging. Traditional product search systems primarily depend on keyword-based searches and predefined filters, which may not effectively understand complex requirements expressed in natural language. To address these limitations, this project presents a Smart Shopping Assistant, an intelligent web-based application designed to simplify product discovery and provide personalized product recommendations using Artificial Intelligence and Large Language Models (LLMs).\nThe proposed system allows users to enter shopping queries in natural language instead of manually selecting multiple search filters. Users can specify requirements such as product category, maximum budget, preferred brand, intended use, desired features, and material preferences. The application processes these queries to identify important requirements and retrieve relevant product information. It uses a Flask-based backend to manage requests and coordinate the recommendation workflow. MiniLM embeddings are used to generate semantic representations of user queries and product information, while FAISS performs similarity-based retrieval to identify relevant products. The Groq API is integrated to generate natural-language responses and present suitable recommendations based on the user's requirements.\nA key feature of the Smart Shopping Assistant is its ability to consider product material and build information alongside conventional attributes such as product name, price, category, specifications, features, and ratings. This enables users to express material-specific preferences, such as cotton clothing, stainless-steel bottles, or other material requirements, and view available material details while comparing products. The system also presents supporting product information, including images, prices, seller details, ratings, and purchase links wherever available.\nThe application is designed to support multiple product categories, including electronics, clothing, footwear, household products, kitchenware, and accessories. By combining semantic search, natural-language understanding, and LLM-based response generation, the system aims to make product discovery more convenient, interactive, and personalized.\nThe Smart Shopping Assistant demonstrates how Artificial Intelligence can improve the online shopping experience by reducing the effort required to search and compare products. Future enhancements may include real-time price tracking, expanded product databases, user feedback integration, improved product attribute verification, multilingual support, and multimodal search capabilities.\nKeywords: Smart Shopping Assistant, Artificial Intelligence, Large Language Models, Natural Language Processing, Semantic Search, MiniLM, FAISS, Personalized Product Recommendation, E-commerce.",
+      "github": "https://github.com/Aryan-Nagdev/Shop-Assistant",
+      "ppt": "https://drive.google.com/file/d/1xAi27_TBE-UrkeT-fm72cLVCMFiqIMPi/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/Endkv88ctzM",
+      "domain": "LLM Application",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 12",
+        "SDG 8"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 11,
+      "title": "ZeroForecast: Zero-Shot Framework For Time Series Anomaly Detection",
+      "member1": "Mahek Nanwani",
+      "member2": "Nidhish Sirwani",
+      "member3": "Namrah Khan",
+      "member4": "Khushi Warang",
+      "guide": "Dr. Sangeeta Oswal",
+      "coguide": "",
+      "description": "Time-series anomaly detection is important for identifying unusual patterns in data collected from systems such as servers, spacecraft and industrial applications. However, relying on a single detection method may not capture all types of anomalies. This paper presents ZeroForecast, a multi-stage framework that combines reconstruction-based and contextual anomaly scoring for time-series anomaly detection. The framework uses the pre-trained MOMENT model to obtain reconstruction errors and TimeRCD to identify unusual temporal relationships. Their anomaly scores are separately calibrated using the Empirical Cumulative Distribution Function (ECDF) and combined through validation-based adaptive fusion. Local Outlier Factor (LOF) is then applied to the fused scores using normal reference observations to identify anomalies in unseen test data. The framework is evaluated on five benchmark datasets: SMD, NAB, MSL, Yahoo S5 and SMAP. The Adaptive Fusion with LOF approach achieves F1-scores of 84%, 81%, 84%, 82% and 85%, respectively, with ROC-AUC values of 93%, 89%, 93%, 90% and 94%. The results show the potential of combining reconstruction, contextual information and local density-based detection in a unified framework.",
+      "github": "https://github.com/namrahkhan2025/ZeroForecast-Time-Series-Anomaly-Detection",
+      "ppt": "https://drive.google.com/file/d/18LnJjqOAnYKCSD9ETxCj5JTjpXPgL75d/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/uXRvfiKkMHA",
+      "domain": "Predictive maintenance, Deep Learning",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 12"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 12,
+      "title": "RL for Social Norms",
+      "member1": "Shashank Gopale",
+      "member2": "Pratham Mankani",
+      "member3": "Himanshu Matlani",
+      "member4": "Daksh Vaswani",
+      "guide": "Mr. Amit Singh",
+      "coguide": "",
+      "description": "Automated content moderation must identify harmful communication while avoiding unnecessary restrictions on ordinary expression. This is difficult when messages are informal, code-mixed, deliberately obfuscated, or dependent on preceding conversation. The project RL for Social Norms studies a three-action moderation workflow that returns BENIGN, WARN, or ESCALATE. The supplied archive contains a 2,480-row RL for Social Norms K=2 dataset, a 77,926-row Indo-HateSpeech CSV, and a separate prepared SFT/GRPO dataset of 760 examples. The generative training path uses supervised fine-tuning followed by Group Relative Policy Optimization (GRPO) on a Meta-Llama 3.1-8B-Instruct-abliterated base model. The v4 GRPO trainer uses 4-bit NF4 quantization, a frozen SFT adapter, and a separate trainable QLoRA adapter. Its reward functions address strict tagged-output format, agreement with the target action, and response conciseness. The wider system also includes English and Hindi/Hinglish classifier pathways, language routing, local model serving, and a FastAPI interface. The supplied training graphs show format reward rising towards 1.0, generated response length declining to a final displayed last-20 mean of approximately 85.4 tokens, and KL divergence returning below the 0.03 reference line after transient peaks. These are training diagnostics, not direct measures of moderation accuracy or measured wall-clock latency. Saved classifier evaluations are incomplete for three-action assessment: their 1,035-row panels contain 599 BENIGN and 436 ESCALATE labels, with zero WARN support. The V9 action-weighted file reports 0.5952 accuracy and 0.5245 supported-class balanced accuracy, while ESCALATE recall remains approximately 0.0757. The report documents the data, methodology, architecture, implementation, evaluation evidence, and limitations. It does not claim reliable context-aware moderation, language-group fairness, or deployment readiness without further independent testing.",
+      "github": "https://github.com/himanshumatlani956-ctrl/major-project-.git",
+      "ppt": "https://drive.google.com/file/d/1Mh3vxxPmfIzTq7mPpE84Rfx-n5H2WONZ/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/DraUoB_ielc",
+      "domain": "Reinforcement Learning, LLM Application",
+      "sdg_goals": [
+        "SDG 4",
+        "SDG 10",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 13,
+      "title": "Nyay-AI: AI-Powered Judicial Delay Analytics and Case Intelligence System",
+      "member1": "Kapil Kanjani",
+      "member2": "Soham Vilankar",
+      "member3": "Shivkant Yadav",
+      "member4": "Vidhi Raghuwanshi",
+      "guide": "Mr. Ajinkya Valanjoo",
+      "coguide": "",
+      "description": "Legal professionals work with many kinds of documents, including contracts, court orders, evidence files, and client correspondence. Because these are stored in separate tools, a significant amount of time spent on reading, researching, and writing, and generic AI tools can produce answers that are not supported by any source. This project presents NyayaAI, an online prototype that combines several legal tasks in one application for lawyers, legal researchers, law students, and legal organizations. The system provides ten workflow modules: precedent search, contract risk assessment, court-list monitoring, drafting, time and billing, client documents and signatures, evidence timelines, voice dictation, case analytics, and audit logs. It also includes a case-delay predictor that estimates how many months a case may last. The system uses a React frontend, a Python FastAPI backend, and a MongoDB database, together with local embeddings, OCR for scanned documents, local speech recognition, and a configurable text-generation service.",
+      "github": "https://github.com/VidhiRaghuwanshi/nyay-ai",
+      "ppt": "https://drive.google.com/file/d/1P1OenMB5pXgcTqm7TwuJhAF7NTLMFSqv/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/SoXWPxQt7M4",
+      "domain": "Predictive maintenance, NLP",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 14,
+      "title": "CareerLens: AI-Based Resume Job Matching System",
+      "member1": "Palak Budhwani",
+      "member2": "Samreet Kaur",
+      "member3": "Suraj J Kadapur",
+      "member4": "Yashika Murpani",
+      "guide": "Mrs. Neeta Chavan",
+      "coguide": "",
+      "description": "Many organisations use applicant tracking systems (ATS) to support the screening and management of large volumes of job applications. However, job seekers often receive limited actionable feedback about how their resumes align with specific job descriptions. CareerLens is a web-based, candidate-facing system designed to address this gap through automated resume analysis, job matching and interview preparation. Given a PDF resume and a target job description, the system generates an ATS compatibility score with a component-wise breakdown, identifies matching and missing skills, categorises skill gaps with recommendations, provides keyword-frequency feedback and generates role-specific interview questions with scored answer evaluation. It also includes a proctored mock interview with a final scorecard.\nThe system uses a React and TypeScript frontend with a Node.js and Express backend communicating through REST APIs. Resume text is extracted server-side using PDF processing, with an offline OCR fallback for scanned documents. Google Gemini models perform analysis using constrained structured-output schemas, with Groq as a fallback provider and a deterministic rule-based mechanism as the final fallback, allowing core features to remain functional without external AI API access.\nThe report presents an empirical comparison of the system's AI-based and deterministic rule-based scoring mechanisms using a fully synthetic benchmark of resumes and job descriptions. The completed experiment evaluated 31 resume–job pairs. The mean absolute score difference between the two scoring mechanisms was approximately 9 points, while the Spearman rank correlation was 0.91. These results indicate that both mechanisms produce similar ranking patterns but may differ considerably in individual score assignments. Run-to-run repeatability and sensitivity to controlled resume edits were not evaluated and remain unmeasured. The study assesses agreement between two automated scoring mechanisms and does not establish ground-truth accuracy, fairness or deployment readiness.\nKeywords: Resume–job matching, ATS compatibility scoring, skill-gap analysis, interview question generation, large language models, rule-based fallback, score agreement, Bland–Altman analysis.",
+      "github": "https://github.com/palakbudhwani/Careerlens",
+      "ppt": "https://drive.google.com/file/d/1hhNNeBv0K2mza2oabhCDliD2H8Laeoug/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/AD9VZZFtOeA",
+      "domain": "Artificial Intelligence and Machine Learning (AI/ML)",
+      "sdg_goals": [
+        "SDG 4",
+        "SDG 8"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 15,
+      "title": "An Agentic AI Framework for Improving Consistency in Multi-Criteria Decision Making",
+      "member1": "Vandita Belani",
+      "member2": "Samiullah Maldar",
+      "member3": "Aditya Mhatre",
+      "member4": "Sheril Dawara",
+      "guide": "Dr. Smita Mane",
+      "coguide": "",
+      "description": "Single-model Large Language Models (LLMs) applied to Multi-Criteria Decision Making (MCDM) often suffer from structural unreliability. This paper presents an Agentic AI framework designed to improve efficiency and consistency in complex MCDM tasks, specifically evaluation tasks. Our architecture integrates specialized agents that reason in parallel over isolated evidence slices, strictly separating deterministic computation from qualitative judgment. The core of this system is the Cross-Agent Validation and discussion layer. Here, agents systematically cross-validate each other’s ideas, identify disagreements, and arbitrate conflicts through a moderated cross-examination process. By applying deterministic consensus gates rather than simple vote-counting, the framework prevents single-agent dominance. This ensures that final decisions are robust, reproducible, and highly auditable for real-world applications.\nKeywords: Agentic AI, Multi-Agent Systems, Multi-Criteria Decision Making, Cross-Agent Validation, Deterministic Control, LangGraph, Explainable AI, Large Language Models.",
+      "github": "https://github.com/Adi230920/HRMS-MCDM-Agentic",
+      "ppt": "https://drive.google.com/file/d/1mggoJI2ihVehjbJzqrp0U8KF_KjffXf8/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/mO4TRcOILOc",
+      "domain": "Explainable AI",
+      "sdg_goals": [
+        "SDG 8",
+        "SDG 9",
+        "SDG 10",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 16,
+      "title": "RepoRadar: AI-Powered GitHub Repository Analysis and Recommendation System",
+      "member1": "Pranjal Tahalramani",
+      "member2": "Suraj Israni",
+      "member3": "Mohit Budhani",
+      "member4": "Mahek Dadlani",
+      "guide": "Dr. Smita Mane",
+      "coguide": "",
+      "description": "Understanding an unfamiliar GitHub repository is a time-consuming task for developers, students, and reviewers. It typically involves manually browsing directory trees, reading documentation, and tracing dependencies across many files. This paper presents RepoRadar, an LLM-based web application that automates repository analysis and lets users ask questions about a codebase through a conversational interface. Given a GitHub repository URL, RepoRadar retrieves repository metadata and file content, builds a structured representation of the project, and generates a coherent summary covering its purpose, architecture, technology stack, and key modules. Users can then interact with the repository through a chat interface to clarify specific components or workflows.\n\nThe system uses a modular architecture. The frontend is built with Next.js and TypeScript, while the backend runs on Node.js with Express. Repository data is obtained through the GitHub REST API, and a Python Flask microservice based on GitIngest produces a clean, structured view of the repository's files and layout. Large language model inference is performed through the Groq API, which gives low-latency responses suitable for interactive use. User accounts and analysis history are stored in MongoDB, and access is protected with JWT-based authentication. Separating ingestion, analysis, and presentation keeps each component independently maintainable and scalable.\n\nA central challenge in LLM-driven code analysis is the quality and completeness of the generated output. To address this, we iteratively refined the prompts used to guide the model, so that the analysis consistently covers the required aspects of a repository. We evaluated RepoRadar on four widely used open-source projects: Express, Flask, FastAPI, and Requests. Before prompt refinement, the completeness of the generated analysis for Flask was only 37.5%. After refinement, it reached 100%, which shows that careful prompt design has a large effect on output quality. We also carried out a security verification of the application, covering authentication, input handling, and access control. All 14 checks passed.\n\nThe results indicate that combining structured repository ingestion with prompt-engineered LLM analysis can substantially reduce the effort needed to understand a new codebase. RepoRadar is useful for onboarding new contributors, evaluating open-source libraries, and supporting students and educators in code comprehension. Future work includes support for private repositories, deeper code-level reasoning such as call-graph analysis, and broader benchmarking across more languages and repository sizes.",
+      "github": "https://github.com/mohit670-git/RepoRadar",
+      "ppt": "https://drive.google.com/file/d/1eYmn5D3aDLjloR2EKuBG4pWM-6u7vZT_/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/5mIKZmASHfk",
+      "domain": "Agentic AI and SLM",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 8",
+        "SDG 4"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 17,
+      "title": "Smart Mall Parking Management System",
+      "member1": "Piyush Kurseja",
+      "member2": "",
+      "member3": "",
+      "member4": "",
+      "guide": "Mr. Anil Ahir",
+      "coguide": "",
+      "description": "The increasing number of vehicles in commercial complexes has created significant challenges in managing parking availability, particularly in shopping malls with multiple parking floors. Traditional parking management approaches often rely on manual supervision or basic monitoring techniques, making it difficult to identify vacant parking spaces efficiently and maintain accurate occupancy information. To address these challenges, this project presents an AI-based Smart Mall Parking Management System that integrates deep learning and computer vision techniques to automate vehicle detection and parking-space occupancy monitoring.\nThe proposed system uses the YOLOv8n object detection model to identify vehicles from parking-area video frames, while OpenCV performs video processing and visualisation. ByteTrack is integrated to maintain vehicle tracking IDs across consecutive frames. Individual parking spaces are represented using predefined polygon coordinates stored in floor-specific JSON configuration files. The occupancy detection mechanism combines Intersection over Union (IoU) analysis and point-in-polygon checking to establish the spatial relationship between detected vehicles and parking regions. Additionally, a three-frame stability mechanism is implemented to minimise temporary fluctuations in parking-space classification.\nThe system is designed to monitor three different parking floors and maintain individual parking-space information through a shared JSON-based communication mechanism. An OpenCV-based dashboard presents floor-wise parking statistics, vehicle detection information and parking availability, while CSV-based data logging supports historical occupancy analysis.\nExperimental observations demonstrate the practical integration of vehicle detection, spatial occupancy analysis and multi-floor parking monitoring within a unified prototype. The proposed system provides a foundation for intelligent parking management and can be further extended through live CCTV integration, web-based monitoring, automated navigation and large-scale deployment.",
+      "github": "https://github.com/Piyushkurseja/smart-parking-management-system",
+      "ppt": "https://drive.google.com/file/d/18BB2iM2LfOhNPUXEJTkV-nV8G6Am8t5E/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/qeRXPVR1hvg",
+      "domain": "Artificial Intelligence, Computer Vision & Deep Learning",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 11",
+        "SDG 13"
+      ],
+      "Fundings Received": false
+    }
+  ]
 }

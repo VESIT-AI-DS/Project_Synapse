@@ -20,13 +20,15 @@ interface ProjectData {
   division?: string;
 }
 
-export default function ProjectTable() {
+interface ProjectTableProps {
+  selectedYear: string;
+  onYearChange: (year: string) => void;
+}
+
+export default function ProjectTable({ selectedYear, onYearChange }: ProjectTableProps) {
   const navigate = useNavigate();
 
   const [selectedDomain, setSelectedDomain] = useState<string>("");
-  const [selectedYear, setSelectedYear] = useState<string>(
-    Object.keys(dbs)[0], // default first year dynamically
-  );
 
   const yearProjects: ProjectData[] = getProjectsByYear(selectedYear);
 
@@ -50,7 +52,7 @@ export default function ProjectTable() {
             <select
               value={selectedYear}
               onChange={(e) => {
-                setSelectedYear(e.target.value);
+                onYearChange(e.target.value);
                 setSelectedDomain("");
               }}
               className="w-full md:w-48 appearance-none bg-white border-2 border-slate-200 px-4 py-3 rounded-lg font-semibold"
@@ -100,7 +102,7 @@ export default function ProjectTable() {
                 {filteredProjects.length > 0 ? (
                   filteredProjects.map((project) => (
                     <tr
-                      key={project.grpno}
+                      key={`${selectedYear}-${project.division ?? ""}-${project.grpno}`}
                       className="hover:bg-blue-50 cursor-pointer"
                       onClick={() =>
                         navigate(
