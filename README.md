@@ -224,13 +224,13 @@ The app uses a single dynamic route in [src/main.tsx](src/main.tsx):
 ## 🙌 Acknowledgements
 
 **Batch 2026–27**
-- **Yogesh Ghadge** — D16ADA (Batch 2026–27) · [LinkedIn](https://www.linkedin.com/in/yogesh-ghadge-3a5910293/)
-- **Chaitanya Moharil** — D16ADB (Batch 2026–27) · [LinkedIn](https://www.linkedin.com/in/chaitanya-moharil-18681b2a3/)
+- **Yogesh Ghadge** — D16ADA · [LinkedIn](https://www.linkedin.com/in/yogesh-ghadge-3a5910293/)
+- **Chaitanya Moharil** — D16ADB · [LinkedIn](https://www.linkedin.com/in/chaitanya-moharil-18681b2a3/)
 
 **Batch 2025–26**
-- **Sami Thakur** — D16ADA (Batch 2025–26)
-- **Atharva Ghughe** — D16ADB (Batch 2025–26)
+- **Sami Thakur** — D16ADA
+- **Atharva Ghughe** — D16ADB
 
 **Batch 2024–25**
-- **Dyotak Kachare** — D16AD (Batch 2024–25)
-- **Khalid Sayyed** — D16AD (Batch 2024–25)
+- **Dyotak Kachare** — D16AD
+- **Khalid Sayyed** — D16AD
