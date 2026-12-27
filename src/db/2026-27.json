@@ -1,5 +1,347 @@
 {
-  "D16ADA": [],
+  "D16ADA": [
+    {
+      "grpno": 1,
+      "title": "Self supervised learning for underwater coral image restoration and detection",
+      "member1": "Omkar Kadam",
+      "member2": "Yogesh Ghadge",
+      "member3": "Suzanne Dantis",
+      "member4": "Prativa Koturu",
+      "guide": "Dr. Anjali Yeole",
+      "coguide": "",
+      "description": "Underwater images lose color, contrast, and fine detail through wavelength-dependent absorption, scattering, and uneven illumination. These degradations obscure the visual cues that distinguish healthy, bleached, and dead coral. This project compares four restoration approaches (CycleGAN, physics-guided score-based diffusion, CUT, and LCS-Net) by assessing image quality and downstream three-class coral detection.\n\nLCS-Net is a compact model of about 396,000 parameters that fuses a Dark Channel Prior estimate with a learned correction branch through a pixel-wise gating network. Detection uses YOLO11 extended with a stride-4 P2 head and CBAM attention. Training was staged and included copy-paste augmentation, substrate hard-negative mining, Varifocal Loss, dataset expansion with real annotated coral images, and class-specific threshold calibration.\n\nIn the earlier detection comparison, CycleGAN, diffusion, and CUT achieved 36.66%, 30.16%, and 20.40% mAP@50, but all three scored near zero AP@50 on bleached coral. On a standardized restoration benchmark, LCS-Net raised PSNR from 16.99 dB to 22.36 dB and SSIM from 0.7646 to 0.9200. The final LCS-Net-based system, trained on 7,503 images, reached 46.37% mAP@50 on 356 test images (670 boxes), with 34.69% AP@50 for bleached coral.\n\nThese gains cannot be attributed to restoration architecture alone, since the final system also used expanded real annotations, a stronger detector, and a different evaluation split. Confidence thresholds were selected on the test split, the reported confusion matrix is inconsistent with test support, and no controlled raw-versus-restored ablation was performed. The diagnostic health indices are unvalidated heuristics.\n\nThe system is deployed as a web application (React, FastAPI, PostgreSQL, MongoDB, Docker) and should be used as a screening aid for expert review, not as an autonomous ecological diagnosis.",
+      "github": "https://github.com/suzannedantis/DRUCI",
+      "ppt": "https://drive.google.com/file/d/1drXhCKYl8CroasmuWXCKxmKYkAql5zIN/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/r0jjoUiBVP0",
+      "domain": "Deep Learning",
+      "sdg_goals": [
+        "SDG 14",
+        "SDG 13",
+        "SDG 9",
+        "SDG 4"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 2,
+      "title": "AI-Based Autonomous System for M&A Due Diligence Using Document Intelligence and Agentic Language Models",
+      "member1": "Sahil Deshmukh",
+      "member2": "Siddharth Dey",
+      "member3": "Avinash Gehi",
+      "member4": "Hardik Hinduja",
+      "guide": "Dr. Kanchan Chavan",
+      "coguide": "",
+      "description": "MergerMind AI is a locally operated decision-support platform for mergers and acquisitions due diligence. Transaction teams must examine contracts, corporate records, financial schedules, approvals and correspondence distributed across large data rooms. Manual review requires repeated evidence searches, comparison of document versions and coordination of unresolved questions. The project brings these activities into a matter-scoped workspace that supports traceable findings and qualified human review.\nThe application combines a React interface with a FastAPI backend, relational persistence, encrypted original-file storage and durable processing jobs. Uploaded documents undergo format and resource checks before native extraction or local optical character recognition. Personal-data detection combines deterministic rules with local-model assistance. Classification, chunking and retrieval prepare relevant material for analysis. The observed local runtime uses Qwen3.5:9b for generation and Qwen3-embedding:0.6b for new vector-index generations, while PaddleOCR supports scanned documents.\nProposed findings include source quotations, severity and review information. Evidence checks locate quotations in extracted text, and rule-based grounding qualifies selected unsupported assertions. A separate legal-source subsystem manages official-source versions and citation states. These mechanisms distinguish located evidence from conclusions that still require interpretation. Users can review findings, raise diligence requests, record questions and responses, track closing conditions, compare documents and prepare authored drafts. Reports have a durable generation lifecycle, version history and independent approval workflow, with PDF, DOCX, XLSX, JSON and HTML exports.\nImplemented protections include per-matter roles, controlled original-content reveals, encrypted source files, session protections, classification rules, disclosure checks and audit records. Document content is processed using local models rather than a cloud inference service. Human reviewers remain responsible for accepting findings and making transaction decisions.\nRecorded evaluation on 10 November 2026 included 3,872 passing backend tests with three skips, 180 passing browser tests, 27 passing frontend unit tests, and successful build and lint checks. A separate real-model workflow processed text, Word, spreadsheet and image-only PDF fixtures and exercised report generation, independent approval and five export formats. Testing also identified privacy-boundary, concurrent-write and model-grounding issues requiring further refinement. The project therefore demonstrates an integrated local diligence workflow without claiming complete legal accuracy or autonomous acquisition decisions. A synthetic Indian M&A benchmark dataset has also been published on Zenodo to support reproducible evaluation.",
+      "github": "https://github.com/Hardik182005/M-A-major-project",
+      "ppt": "https://drive.google.com/file/d/1rqkrXt_4fFUKr9s5gTNypUAUe_lJPzXv/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/3kJZPFxLEbc",
+      "domain": "NLP",
+      "sdg_goals": [
+        "SDG 4",
+        "SDG 8",
+        "SDG 9",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 3,
+      "title": "Calibrated Probabilistic Forecasting of AI Employment",
+      "member1": "Hridayaa Borhade",
+      "member2": "Tarun Parkar",
+      "member3": "Navya Prabhu",
+      "member4": "Varun Shivanikar",
+      "guide": "Dr. Sangeeta Oswal",
+      "coguide": "",
+      "description": "The rapid advancement of Artificial Intelligence (AI) is transforming employment patterns across industries by creating new job opportunities, automating existing tasks, and changing workforce skill requirements. However, predicting its impact on future employment remains challenging due to technological advancements, varying industry adoption rates, and economic uncertainties. This project presents a Calibrated Probabilistic Forecasting Framework for AI-Related Employment Demand in Indian Industries, integrating Retrieval-Augmented Generation (RAG), multiple Large Language Models (LLMs), and probability calibration techniques. The proposed framework analyses employment trends across 53 industry categories in India using historical industry-wise job insights and Periodic Labour Force Survey (PLFS) data. A RAG-based approach retrieves relevant information from datasets, research publications, and industry reports to provide evidence-based context for forecasting. Multiple LLMs generate structured probabilistic forecasts, estimating the likelihood of employment demand increasing, decreasing, or remaining stable across different industries. Their predictions are evaluated and compared using raw and calibrated probability distributions, forecast directions, and cross-model agreement. Calibration techniques are applied to improve the reliability of predicted probabilities and address potential overconfidence in LLM-generated forecasts. The framework enables a comparative assessment of different models and examines variations in AI-related employment trends across industries. By combining historical data, retrieved evidence, multi-model predictions, and probability calibration, the project aims to develop a more transparent, evidence-driven, and uncertainty-aware approach to employment forecasting. The proposed framework can assist researchers, policymakers, educational institutions, and workforce planners in understanding potential AI-driven employment transitions and making informed decisions regarding future workforce planning and skill development.",
+      "github": "https://github.com/Tarunparkar/Major-Project.git",
+      "ppt": "https://drive.google.com/file/d/1Npa252CaeZJni61g-7sB3hyakgYvdX6B/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/lNnpg42wPL0",
+      "domain": "NLP",
+      "sdg_goals": [
+        "SDG 8",
+        "SDG 9",
+        "SDG 4",
+        "SDG 10"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 4,
+      "title": "Legal Compass : Navigating the maze of Indian Law",
+      "member1": "Jiya Kathpal",
+      "member2": "Vedika Parab",
+      "member3": "Piyush Jeetendra Patil",
+      "member4": "",
+      "guide": "Mr. Amit Singh",
+      "coguide": "",
+      "description": "LegalCompass: A Machine-Readable, Provision-Level Mapping of India’s Repealed and New Criminal Codes for Temporally Grounded Legal AI\n\nOn 1 July 2024, India replaced the Indian Penal Code (IPC), the Code of Criminal Procedure (CrPC) and the Indian Evidence Act (IEA) with the Bharatiya Nyaya Sanhita (BNS), the Bharatiya Nagarik Suraksha Sanhita (BNSS) and the Bharatiya Sakshya Adhiniyam (BSA). Almost every provision was renumbered, merged, split or amended. Offences committed before that date remain governed by the old codes, so advocates, police, courts and AI systems must work across two legal regimes for years. Yet the correspondence between the two sets of codes was available only as printed and PDF comparison tables, which software cannot query and which do not say whether the law itself changed or only its number. Nearly all Indian legal NLP resources, and the training data of current large language models (LLMs), were written against the repealed codes. We call the resulting mismatch statute drift.\n\nThis project presents LegalCompass, a published, machine-readable dataset that aligns 1,322 provisions across all three code pairs (IPC to BNS, CrPC to BNSS, IEA to BSA). The dataset is released on IEEE DataPort (DOI 10.21227/h4wg-7413) under the CC BY 4.0 licence. Each record carries the text of both provisions, the mapping structure at provision and section level (one-to-one, merged, split, many-to-many or new), a substantive-change label, the annotator’s explanation and an eleven-type change taxonomy that separates formal changes (such as renumbering) from substantive ones (such as punishment, fine or scope). Mapping types are derived from the alignment graph rather than annotated by hand, which makes them consistent by construction.\n\nThe dataset was built from official Bureau of Police Research and Development and National Crime Records Bureau comparison tables, then cleaned with a fully logged process in which 84 rows were corrected and 228 were flagged for human review. It was audited automatically against the full statute texts, with 59 disagreements inspected, and reviewed on a stratified sample of 98 rows by an independent law student. The reviewer confirmed all 98 alignments and mapping types and corrected one change label, giving a Cohen’s kappa of 0.98.\n\nUsing the dataset, we define a five-task benchmark that measures statute drift, from cross-code retrieval to statute identification on real judgments. A 7B open-weight LLM (Qwen2.5-7B), asked closed-book for the counterpart of an old section, answers correctly only 0.7% of the time, while a simple lexical lookup over the dataset’s text reaches 96.8%. On 500 real court judgments, asking the model directly for applicable BNS sections yields 0.6 F1, whereas routing a legacy IPC classifier through LegalCompass yields 50.0 F1 with no BNS training data. This shows that the missing knowledge is relational: which old provision became which new one, and how it changed. That relation is written in neither code and must be curated and published as data. Because the BNS labels in this experiment are themselves derived through the mapping, the result measures the value of the bridge assuming the mapping is correct.\n\nWe also propose a temporally grounded pipeline that first decides which legal regime applies from the date of the offence, in line with Article 20(1) of the Constitution, and only then selects sections. In a 50-case study, regime accuracy rises from 0.70 for a standalone LLM and 0.90 for bare-act retrieval-augmented generation to 0.96 for the proposed pipeline. Bare-act retrieval still scores higher on section-level F1 in this small study, and the confidence intervals overlap, so the results are indicative rather than conclusive.\n\nFinally, the dataset is delivered to practitioners through a REST API and a web application that look up and convert citations, compare old and new text side by side, and decide the applicable law by date. It also reaches the public through the LegalCompass Assistant, a multilingual platform in English, Hindi and Marathi deployed at legal-compass-v1.vercel.app with its own public API. Users can describe an incident or upload an FIR, and receive the applicable law, old and new section numbers, next steps and complaint drafts. Sections are never chosen by a language model, so the platform cannot cite a section that does not exist. The system is a research and reference aid, not legal advice.",
+      "github": "https://github.com/piyushpatil1221/LegalCompass-V1",
+      "ppt": "https://drive.google.com/file/d/1k77ML4SMEOmqRQaKkfyhRzn_xKtd-L0x/view?usp=sharing",
+      "demo": "https://www.youtube.com/embed/DkzqthzmxcY",
+      "domain": "Explainable AI",
+      "sdg_goals": [
+        "SDG 4",
+        "SDG 9",
+        "SDG 10",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 5,
+      "title": "AI-Driven System for Detecting Insider Trading Through Trade Pattern Analysis and Regulatory Reasoning",
+      "member1": "Anuj Lolam",
+      "member2": "Asawari Patil",
+      "member3": "Sameer Rohra",
+      "member4": "Akshat Shah",
+      "guide": "Mr. Ajinkya Valanjoo",
+      "coguide": "",
+      "description": "The increasing complexity and volume of financial market transactions have made the identification of potentially suspicious trading activities an important challenge for market surveillance and regulatory compliance. Insider trading involves trading securities while in possession of Unpublished Price Sensitive Information (UPSI), before such information becomes publicly available. Detecting these activities requires more than analysing unusual trading volumes, as suspicious transactions may also be influenced by trader behaviour, transaction timing, corporate announcements and financial news. Conventional approaches that rely primarily on numerical trading indicators may overlook the contextual relationship between market activities and publicly released information. Furthermore, identifying suspicious transactions alone is insufficient without providing explanations that connect the detected activities to relevant regulatory provisions. Therefore, an integrated and explainable system is required to combine behavioural analysis, financial news interpretation and regulatory reasoning within a unified surveillance framework.\n\nTo address these challenges, this project proposes an AI-Driven Insider Trading Detection and Regulatory Reasoning System, an end-to-end artificial intelligence framework designed to identify potentially suspicious trading patterns in the Indian stock market and generate supporting regulatory explanations. The primary objective is to improve the identification of unusual trading activities, examine their relationship with price-sensitive corporate announcements and assist market surveillance teams through structured, evidence-supported alerts. Unlike systems that depend exclusively on numerical transaction patterns, the proposed framework integrates Machine Learning, Natural Language Processing (NLP) and Large Language Model (LLM)-based reasoning to provide a contextual approach to insider trading surveillance.\n\nThe proposed architecture consists of three sequential analytical tiers. The first tier performs behavioural anomaly screening using a soft-voting ensemble combining L2-regularised Logistic Regression and Histogram-based Gradient Boosting. It processes historical trading information and constructs features such as volume Z-scores, order-size percentiles, historical trading frequency and point-in-time pre-trade returns. These indicators help identify deviations from established trading behaviour. The decision threshold is optimised using a recall-focused approach with a beta value of 2.0, prioritising the detection of potentially suspicious transactions while maintaining useful precision. The second tier introduces financial context through FinBERT-based sentiment analysis and trade-news lead-lag evaluation. It analyses corporate announcements and financial headlines to identify positive, negative and neutral sentiment, while comparing trade execution timestamps with news publication timestamps. This helps distinguish potentially suspicious pre-announcement trading from transactions occurring after information becomes public. Additional safeguards include company-name anonymisation, Shannon entropy-based uncertainty gating and calibration of routine regulatory filings. Parameter-Efficient Fine-Tuning (PEFT) through LoRA adapters is also supported as an optional method of adapting FinBERT to Indian-market corporate disclosures.\n\nThe third tier performs regulatory reasoning using a Hugging Face DistilGPT2 language model. It combines relevant trading characteristics, trader roles, transaction timestamps, matched news headlines and behavioural indicators to generate structured explanations referencing the SEBI (Prohibition of Insider Trading) Regulations, 2015. The regulatory reasoning component evaluates potential relevance to provisions including Regulation 3(1), Regulation 4(1), Regulation 7(2) and Schedule B. It aims to connect detected trading patterns with applicable regulatory requirements and produce supporting rationales for further examination. The overall system is implemented using a FastAPI-based backend that coordinates data ingestion, machine learning classification, sentiment analysis, evidence retrieval and report generation. An interactive web dashboard developed using HTML5, CSS and JavaScript provides access to flagged transactions and supporting information, while ReportLab is used to generate structured PDF compliance audit reports containing trade details, news indicators and relevant SEBI references.\n\nThe framework is evaluated using a dataset comprising approximately 20,000 historical trade records, 1,000 trader profiles, 1,886 matched corporate news headlines and 420 unique company identifiers (ISINs). A group-based 80:20 training and testing strategy is employed, ensuring that traders included in the held-out test set are not encountered during model training. The first-stage machine learning ensemble achieves 95.5% accuracy, 81.7% precision, 98.1% recall, an F1-score of 89.2%, a ROC-AUC of 98.6% and a PR-AUC of 93.2%. The second-stage FinBERT sentiment and lead-lag refinement reports 79.1% accuracy, 79.1% precision, 99.9% recall, an F1-score of 88.3% and a ROC-AUC of 77.2%. The README further reports that 4,258 out of 4,269 true insider flags are retained after sentiment refinement. Training and testing PR-AUC values of 0.922 and 0.932 respectively are also reported, indicating no material performance degradation on the held-out test set.\n\nOverall, the proposed framework demonstrates the potential of integrating behavioural machine learning, financial-news sentiment analysis, timestamp-based lead-lag evaluation and LLM-based regulatory reasoning to support insider trading surveillance. By combining suspicious-trade screening with contextual verification, explainability and structured audit reporting, the system provides a decision-support platform for market-surveillance and compliance teams. The framework is designed to generate prioritised alerts supported by behavioural indicators, relevant news evidence and SEBI regulatory references. It does not independently establish legal violations or provide a final legal verdict; all flagged activities require appropriate human review and regulatory assessment.",
+      "github": "https://github.com/AsawariPatil27/insider_trading_detection",
+      "ppt": "https://drive.google.com/file/d/1oyj7JwwSiKh3u42hqwO9b9RnJYphATF_/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/49dwmqzyGU8",
+      "domain": "FinTech",
+      "sdg_goals": [
+        "SDG 8",
+        "SDG 9",
+        "SDG 12",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 6,
+      "title": "JEPA-Based Intelligent Cybersecurity System for Real-Time Attack Detection and Prevention",
+      "member1": "Mayank Bajaj",
+      "member2": "Rohil Gujarathi",
+      "member3": "Srishti Motwani",
+      "member4": "Jayaram Somasi",
+      "guide": "Mrs. Neeta Chavan",
+      "coguide": "",
+      "description": "Autonomous cyber defense must balance containment with remediation costs. We introduce Cyber-JEPA, a joint-embedding predictive architecture that learns action-conditioned temporal representations and gates role-prioritized host restoration using nominal latent geometry.\nA temporal Transformer predicts four decisions ahead; centroid distance and latent-displacement deviations set the gate under warmup and cooldown.\nWe evaluate Cyber-JEPA in CybORG single-defender and CAGE4 multi-agent settings. In Scenario 1b, it preserves the crown-jewel host in 90% of B_line episodes and 100% of Meander episodes, although its mean return is below reactive restoration for both attackers.\nIn the primary CAGE4 comparison, mean native return is −10.00 ± 8.91, versus −15.70 ± 11.20 for reactive defense and −6.58 ± 9.16 for passive defense, which has the highest mean across tested horizons. Cyber-JEPA uses 57.3% fewer restorations than reactive defense.\nA controller-matched ablation favors Cyber-JEPA over raw telemetry gating but finds no significant difference from reconstruction-autoencoder gating.\nIn a separate telemetry dilution study, a supervised linear probe reaches 97.6% detection at 2,000 dimensions; a distinct offline label-free score achieves AUROC 0.845 and average precision 0.772, but does not validate the deployed gate.\nTests against held-out CAGE4 attackers show higher return and fewer false-positive restorations against discovery-heavy attacks. B_line-to-Meander transfer without Meander attack-label training varies by scale in smoothed macro-F1 and strict-benign false alarm rate.\nThese results characterize intervention–return trade-offs and representation transfer in the evaluated simulations, not generalization to unseen exploits.",
+      "github": "https://github.com/Kentucky-Kaneki/C-JEPA",
+      "ppt": "https://drive.google.com/file/d/1E_tOIBW8NjwNm8-Kvz7Gmju_yqdq8EIZ/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/JhG8r6w1bso",
+      "domain": "Cybersecurity",
+      "sdg_goals": [
+        "SDG 8",
+        "SDG 9",
+        "SDG 11",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 7,
+      "title": "Byomkesh AI: AI-Powered Investigation Intelligence and Automated Charge-Sheet Generation System",
+      "member1": "Aarya Gharmalkar",
+      "member2": "Kaustubh Karnik",
+      "member3": "Saurabh Shahane",
+      "member4": "Nishad Shirodkar",
+      "guide": "Mr. Anil Ahir",
+      "coguide": "",
+      "description": "Investigation-support software must preserve the distinction between source records, machine-extracted facts, legal judgments, and illustrative scene displays. This paper presents a source-based implementation study of Byomkesh AI, a prototype repository containing two independent subsystems: (A) a Python workflow that processes investigative documents and produces a review-oriented draft Form IF-5 charge sheet, and (B) a browser-based interactive 3Dvisualizer built with React, Vite, Three.js, and React Three Fiber. The backend implements staged intake, SHA-256 file hashing, Google Gemini OCR for PDFs and supported images, schema-described extraction into typed models, graph construction, canonical projection, validation triage, constrained legal-reference matching, and ReportLab PDF generation. Its registered parsers are unevenly specialized, and its configured legal dataset contains only one BNS reference. The visualizer presents two pre-authored scenarios with waypoint animation, camera controls, a timeline HUD, and fixed visual event effects; it neither reconstructs scenes from evidence nor performs physical simulation. The repository does not connect these subsystems at runtime. No extraction benchmark, forensic validation, usability study, or measured performance result is reported. Accordingly, the contribution is a conservative architecture and implementation characterization with a reproducible evaluation protocol, not evidence of legal or forensic effectiveness. Keywords: Legal document processing, evidence provenance, knowledge graphs, human–AI interaction, forensic visualization.",
+      "github": "https://github.com/NishadShirodkar/ByomkeshAI_MajorProject",
+      "ppt": "https://drive.google.com/file/d/1TQL7jNUU1vaddrjm86G_VemqRH_4W8RU/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/a6e3795ncTg",
+      "domain": "AI-powered Legal Technology",
+      "sdg_goals": [
+        "SDG 16",
+        "SDG 9",
+        "SDG 10"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 8,
+      "title": "GoVisual AI: AI-Powered Product Marketing Creative Generation System",
+      "member1": "Lakhan Karani",
+      "member2": "Nihar Vinayak Mahadik",
+      "member3": "Roshan Manjal",
+      "member4": "Chirag Nagra",
+      "guide": "Dr. Smita Mane",
+      "coguide": "",
+      "description": "GoVisual AI – AI Powered Marketing Creative Generation System\n\nGoVisual AI is an AI-powered marketing creative generation platform designed to help small businesses, local businesses, and entrepreneurs create professional marketing content with minimal effort and technical knowledge. The primary objective of this project is to simplify digital marketing by combining artificial intelligence, natural language processing, and image generation technologies into a unified workflow.\n\nThe platform enables users to create marketing creatives by providing basic business information, brand details, product descriptions, reference images, and campaign requirements. It uses structured user inputs and brand information to generate context-aware marketing prompts, helping maintain consistency between the business identity, products, and marketing objectives.\n\nA major machine-learning component of GoVisual AI is its fine-tuned T5-small text-to-text model, developed for prompt enhancement. The model transforms user-provided creative information into more structured and descriptive prompts suitable for the downstream image-generation workflow. The training dataset contains approximately 650 examples, divided into 520 training samples, 65 validation samples, and 65 testing samples. The model was trained for six epochs, and training and validation loss curves were examined to understand its optimization behaviour.\n\nDuring experimentation, ROUGE-1, ROUGE-2, ROUGE-L, and ROUGE-Lsum metrics were used to evaluate generated text against reference prompts. Initial evaluation results were close to 99%; however, a subsequent evaluation audit identified issues in reference construction and product overlap across dataset splits. Therefore, these results are treated as preliminary rather than validated performance. A product-disjoint evaluation with correctly aligned reference prompts is identified as an important future improvement.\n\nThe enhanced prompts are passed to the downstream AI image-generation component to create marketing visuals. The platform incorporates product-aware prompt construction, brand consistency, and post-processing capabilities to improve the relevance and usability of generated creatives. Additional functionalities include business and brand profile management, product reference uploads, campaign creation, content generation, creative asset management, and a reusable library for generated marketing materials.\n\nGoVisual AI aims to make AI-powered marketing more accessible to businesses that may not have dedicated marketing teams or professional design resources. By reducing the complexity of creative production and providing a structured generation workflow, the system can support faster campaign preparation and improved digital marketing accessibility.\n\nThe project's key contribution is the integration of a fine-tuned language model into a structured, product-aware marketing workflow rather than developing a new foundation language or image-generation model. Future enhancements include more rigorous model evaluation, improved product preservation, enhanced brand consistency, and additional marketing content generation capabilities.",
+      "github": "https://github.com/Lakhank123/GoVisual-AI",
+      "ppt": "https://drive.google.com/file/d/1rPgB_hJ3hgVvQQV3HsUkV2EZgcXpSwg4/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/Y-ufF1d2vWI",
+      "domain": "Multimodal AI",
+      "sdg_goals": [
+        "SDG 8",
+        "SDG 9"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 9,
+      "title": "Stock DNA: Explainable AI for Decomposing Stock Movements into Market and Company Factors",
+      "member1": "Tamanna Harchandani",
+      "member2": "Garv Hemnani",
+      "member3": "Tanushree Rathod",
+      "member4": "Om Ganesh More",
+      "guide": "Mrs. Pooja Vakhare",
+      "coguide": "",
+      "description": "Short-horizon stock prediction is difficult because daily returns are dominated by noise. Many machine learning systems report inflated accuracy because of temporal leakage, and they give users only a label with no explanation. StockDNA-AI is an explainable machine learning system that predicts, for NSE-listed large-cap stocks, whether the 5-trading-day forward return will be SELL (≤ −2%), HOLD, or BUY (≥ +2%). It also explains each prediction by showing how much of it comes from internal (company earnings) and external (market, volatility, technical) factors.\n\nThe system has three parts. A standalone Data Tool cleans, de-duplicates and time-stamps raw price, index, India VIX and earnings data, and records provenance independently of any model. A feature pipeline builds scale-invariant internal and external features, which feed a multiclass XGBoost classifier that outputs a probability for each class. SHAP TreeExplainer then attributes each prediction to individual features, which are grouped into internal and external shares. Everything is delivered through a FastAPI and React web application with authentication, prediction history, a data studio and a methodology page. It is deployed with Docker and backed by automated tests, including a leakage test.\n\nLeakage is controlled by design: a strict chronological split with an embargo between partitions, imputation learned from training data only, and a frozen test year that is never used for model selection. The dataset covers 22 NSE large-cap companies across 12 sectors from 2018 to 2025, with 33,725 labelled rows (24,358 training, 4,674 validation, 4,693 test). It was expanded from an initial three-stock study (TCS, Infosys, Reliance) to test whether the approach holds across sectors.\n\nOn the frozen 2025 test year, the model reached 71.33% accuracy, 64.18% balanced accuracy and 51.40% macro F1, compared with 34.45% accuracy, 34.18% balanced accuracy and 31.40% macro F1 in the three-stock baseline. Because HOLD is the most frequent class, balanced accuracy and macro F1 are reported alongside accuracy. A naive Always-HOLD predictor scores exactly 33.33% balanced accuracy on a three-class problem, so the model’s 64.18% is well above that level. The larger and more varied dataset gives the model more patterns to learn from and makes the evaluation more reliable, since the test set grew from 717 to 4,693 rows.\n\nThe main contribution of StockDNA-AI is a transparent, leakage-aware and honestly evaluated framework that shows where each prediction comes from, rather than a trading strategy. It is a decision-support prototype and not investment advice.",
+      "github": "https://github.com/Tanushree-233/StockDNA-AI/tree/main/docs",
+      "ppt": "https://drive.google.com/file/d/1K_wSQgywXCLatIv4wi_jLDDNWzb5s2qD/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/FNJmHShdFq8",
+      "domain": "Explainable AI",
+      "sdg_goals": [
+        "SDG 8",
+        "SDG 9"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 10,
+      "title": "Autonomous Multi-Agent Security System for Software Vulnerability Remediation",
+      "member1": "Aakash Borji",
+      "member2": "Sagar Jadhav",
+      "member3": "Aary Jain",
+      "member4": "Mayuresh Mhatre",
+      "guide": "Mr. Ajinkya Valanjoo",
+      "coguide": "",
+      "description": "The rapid growth of web applications, cloud-based platforms, and continuous software deployment has increased the importance of maintaining application security throughout the software development lifecycle. Modern development practices enable faster software releases but also create challenges in identifying and resolving security vulnerabilities before applications are deployed. Traditional security assessment techniques, such as Static Application Security Testing (SAST), Dynamic Application Security Testing (DAST), and manual penetration testing, have several limitations. These include high false-positive rates, dependency on security experts, time-consuming vulnerability investigation, and the inability to automatically implement and verify corrective measures. Consequently, there is a need for an intelligent, automated, and reliable framework that can integrate vulnerability detection, exploitation, remediation, and validation into a single process.\n\nTo address these challenges, this project proposes AMASS (Autonomous Multi-Agent Framework for Closed-Loop Software Vulnerability Detection and Remediation), an AI-driven cybersecurity framework that uses Agentic Artificial Intelligence and Large Language Models (LLMs) to automate multiple stages of software security assessment. The primary objective is to minimize manual intervention, improve vulnerability detection reliability, and ensure that identified security weaknesses are properly addressed through verified remediation. Unlike conventional security scanners that primarily generate vulnerability reports, AMASS follows a closed-loop approach in which every generated security patch undergoes independent validation before being considered successful.\n\nThe proposed framework consists of four specialized AI agents coordinated through a LangGraph-based orchestration mechanism. Each agent performs a specific responsibility within the security lifecycle. The Scout Agent performs attack-surface reconnaissance by identifying exposed services, application endpoints, technologies, and potential attack vectors using tools such as Nmap, Wappalyzer, and custom web crawlers. The Sniper Agent performs controlled exploitation to confirm whether suspected vulnerabilities are practically exploitable. It utilizes security tools such as SQLMap and Metasploit, along with custom payload generators, to examine vulnerabilities including SQL Injection, Cross-Site Scripting (XSS), Server-Side Request Forgery (SSRF), and Command Injection. Only vulnerabilities supported by successful exploit evidence are forwarded for remediation, helping reduce false-positive findings.\n\nThe Engineer Agent is responsible for generating context-aware security patches using Large Language Models. To improve the relevance and reliability of generated fixes, the framework incorporates a Retrieval-Augmented Generation (RAG) pipeline. This pipeline uses historical Common Vulnerabilities and Exposures (CVE) information and vulnerability-fix commits collected from vulnerability databases and open-source repositories. The collected information is processed using Sentence-Transformer embeddings and stored in a Chroma vector database. When a vulnerability is confirmed, relevant historical fixes are retrieved and supplied to the language model alongside the vulnerable code and vulnerability metadata. This enables the Engineer Agent to generate remediation patches using relevant security knowledge rather than relying exclusively on the model's internal knowledge.\n\nThe Critic Agent performs independent patch validation by applying the generated patch and re-executing the original exploit against the modified application. Additional static code-quality and logical checks are performed to identify potential regressions. If the original vulnerability can no longer be reproduced and the required validation checks pass, the patch is approved. Otherwise, the patch is rejected, and structured feedback is returned to the Engineer Agent for further improvement. This iterative feedback mechanism establishes the framework's closed-loop remediation capability. LangGraph manages the workflow state and communication between agents, while PostgreSQL and Redis support persistent data storage and caching. Dockerized target environments provide isolation for controlled security testing.\n\nThe framework was evaluated using intentionally vulnerable web applications, including Damn Vulnerable Web Application (DVWA) and OWASP WebGoat, and compared against established security analysis tools. The reported evaluation achieved 91% vulnerability detection accuracy, a 4.2% false-positive rate, an average Mean Time to Remediate (MTTR) of 0.35 hours, and an 82% reduction in manual triage effort. Furthermore, RAG-based retrieval achieved 89% relevant retrieval, while the Critic Agent resolved 97% of rejected patches within two additional remediation cycles.\n\nOverall, AMASS demonstrates the potential of combining multi-agent AI, retrieval-augmented code generation, automated exploitation, and independent validation to improve software security workflows. By integrating vulnerability discovery with verified remediation, the framework provides a foundation for more efficient, reliable, and scalable security assessment within modern DevSecOps environments.",
+      "github": "https://github.com/Mayuresh1004/autoforge",
+      "ppt": "https://drive.google.com/file/d/1HkhBA2LhGuKSOhKLJBcQOoJ4qZVqOlga/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/SoMyofoObq0",
+      "domain": "Cybersecurity",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 16",
+        "SDG 8",
+        "SDG 12"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 11,
+      "title": "ForenxAI: Explainable Deepfake Detection through Epistemic Multi-Agent Reasoning",
+      "member1": "Alka Vishwakarma",
+      "member2": "Karan Uderani",
+      "member3": "Garvit Shrivastava",
+      "member4": "Atharv Vichare",
+      "guide": "Mrs. Neeta Chavan",
+      "coguide": "",
+      "description": "ForenxAI is an AI system for the analysis of images to determine whether they are AI-generated or digitally manipulated, and to provide a clear explanation of how that determination is reached. As the use of AI to generate realistic images and to manipulate existing images increases, so too does the difficulty of determining which images are genuine and which are not. ForenxAI is designed to tackle this problem by combining multiple AI detection models with digital image forensics and a multi-agent reasoning system. When an image is uploaded, it is passed through a number of different detection components: a general AI image detector, a face-specific AI detector and a Forensic Convolutional Neural Network (CNN). In addition to these AI models, the system performs a range of digital image forensic analysis on the image to look at characteristics such as noise, frequency, compression, spatial residuals and editing traces. This includes techniques such as FFT, SRM, Haar Wavelet Decomposition, JPEG/DCT and ELA. All of the results from the different detection components are compiled into an Evidence Ledger which is a structured record of the evidence. Each piece of evidence is assigned a unique ID so that it can be easily referenced and verified. What sets ForenxAI apart is the use of a multi-agent approach to the analysis of the evidence. Rather than simply relying on the output of a single model, the system employs two agents that look at the evidence in opposite ways. One agent (the Prosecutor) builds a case to support the view that the image is AI-generated or manipulated. The other (the Defence) builds a case to support the view that the image is genuine. The agents only have access to the evidence from the forensic analysis and so any arguments they make can be traced back to a specific piece of evidence. An Expert Verification Agent then reviews the discussion between the two agents, checking that they have correctly referenced the evidence, identifying any unsupported claims or contradictions and determining whether there is sufficient verified evidence to make a determination. A Judge Agent then takes the verified discussion and the combined detection score and produces a final classification of the image as either REAL or FAKE, along with a written explanation of the reasoning. The system also uses Grad-CAM to highlight the regions of the image which have the greatest influence on the Forensic CNN's prediction, thus providing the user with a visual explanation of why the system has made its determination. ForenxAI is designed to detect both completely AI-generated images and images that have been partially manipulated (e.g. an image of a person with an AI-generated background, or with an object in the image that has been inpainted). The system combines AI detection, digital forensics, evidence-based reasoning and explainable AI to produce a transparent, structured and accessible system for image authenticity analysis. It is intended to be a decision support tool to assist the user in their analysis of a suspicious image and in their understanding of the reasoning behind the result of that analysis rather than a system which provides an automated prediction that is then taken as gospel.",
+      "github": "https://github.com/Alka-vish/ForenXAI-New.git",
+      "ppt": "https://drive.google.com/file/d/1zXffTg-mdpkHhmEEMJhp5hO7nbFL3cP5/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/cRZEexmIxIg",
+      "domain": "Explainable AI",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 12,
+      "title": "MindEase AI Based Mental Health Supporter",
+      "member1": "Khushboo Virwani",
+      "member2": "Mahek Dembla",
+      "member3": "Tisha Gurubani",
+      "member4": "Chandni Valecha",
+      "guide": "Mr. Anil Ahir",
+      "coguide": "",
+      "description": "MindEase is an AI-assisted emotional wellness platform developed to explore how Natural Language Processing (NLP) and Machine Learning can support early emotional understanding and risk identification. The project focuses on analysing user-written text to identify emotional patterns and provide supportive responses through an integrated web application.\nThe platform uses React 19, Vite, and Tailwind CSS to build its frontend, while the backend is developed using Python and FastAPI. At its core, the system uses pre-trained transformer models to perform different text classification tasks. The SamLowe/roberta-base-go_emotions model analyses user input to identify emotions, while bhadresh-savani/distilbert-base-uncased-emotion is used for mental-state classification. For potential crisis-risk identification, the system uses cross-encoder/nli-distilroberta-base, which applies zero-shot classification to evaluate risk-related signals in user messages.\nThe processing pipeline first evaluates incoming messages for potential risk. Based on the classification result, messages are directed either towards the regular emotional analysis pipeline or a separate crisis-support pathway. For messages classified as low or medium risk, the system performs emotion and mental-state analysis and generates supportive responses using rule-based logic. This approach combines transformer-based text understanding with controlled response generation rather than relying on a fully generative language model.\nBeyond the chatbot, MindEase includes a digital journaling module, mood tracking, and an insights dashboard to help users observe changes in their emotional patterns. Its Safe Place module supports trusted-contact management and an SOS notification mechanism using Gmail SMTP for emergency email notifications.\nThe project demonstrates the integration of multiple NLP classification models, backend API services, and frontend wellness features within a single application. Although further evaluation and improvements are required to establish its reliability and effectiveness, MindEase provides a foundation for exploring AI-assisted emotional wellness systems. It is intended as a supplementary support tool and not as a replacement for professional mental healthcare.",
+      "github": "https://github.com/mahekdembla/mindease",
+      "ppt": "https://drive.google.com/file/d/1eBApmB9wg7KiH-5lAEyTM6Hmz1n83ucM/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/ZoOJ1pboP-g",
+      "domain": "NLP",
+      "sdg_goals": [
+        "SDG 3",
+        "SDG 4",
+        "SDG 9",
+        "SDG 10"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 13,
+      "title": "FitAssist: An AI-Powered Personalized Fitness Trainer for Workout Optimization and Nutrition Guidance",
+      "member1": "Milap Mahapatra",
+      "member2": "Vighnesh Sitaraman",
+      "member3": "Pratham Hemnani",
+      "member4": "Rishi Gogia",
+      "guide": "Dr. Smita Mane",
+      "coguide": "",
+      "description": "Modern fitness applications continue to rely on static, generalized workout routines and dietary templates that fail to account for individual metabolic differences, pre-existing medical conditions, lifestyle constraints, and evolving performance metrics, frequently resulting in stagnated progress or physical strain. Users who train without professional supervision often adopt improper exercise technique, increasing the risk of musculoskeletal injury, while existing AI-powered fitness solutions remain predominantly cloud-dependent, introducing inference latency, recurring operational cost, and user-privacy risk. This project presents FitAssist, a web-based AI-driven fitness assistant that functions as a virtual personal trainer and intelligent nutrition advisor through three tightly integrated components: an on-device quantized Small Language Model (SLM) for conversational fitness and nutrition guidance, a client-side MediaPipe Pose pipeline coupled with a server-side temporal LSTM classifier for real-time exercise form correction, and a Retrieval-Augmented Generation (RAG)-grounded generative module for personalized meal planning. To preserve cost efficiency and privacy, pose analysis is performed on-device and only anonymized keypoint sequences are transmitted to the backend, while the conversational SLM is deployed as a 4-bit GPTQ-quantized model served through llama.cpp. Preliminary prototype evaluation demonstrates real-time pose extraction at 28–32 fps on mid-range mobile hardware, sub-500ms end-to-end form-feedback latency on a laptop (about 520ms on a smartphone), 82% nutritional-query retrieval accuracy, and 87% macronutrient-target compliance in generated meal plans, with 100% allergen compliance. These results indicate the technical feasibility of a low-cost, privacy-preserving, multi-modal fitness coaching system deployable on consumer-grade hardware without dedicated GPU acceleration.",
+      "github": "https://github.com/rishigogia1/FitAssist",
+      "ppt": "https://drive.google.com/file/d/1FsDPu2sAMqsusEANHzUIcJKxy9gwazr_/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/L1ZpmrYQZYo",
+      "domain": "NLP",
+      "sdg_goals": [
+        "SDG 3",
+        "SDG 9",
+        "SDG 10"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 14,
+      "title": "Forensic Criminal Face Generation Pipeline using Diffusion Models",
+      "member1": "Harshal Bhave",
+      "member2": "Chirag Vispute",
+      "member3": "Parth Bhamre",
+      "member4": "Atharv Bhoir",
+      "guide": "Mrs. Pooja Vakhare",
+      "coguide": "",
+      "description": "Traditional methods of criminal facial reconstruction rely heavily on forensic artists and witness recollection, making the process subjective, time-consuming, and potentially inconsistent. The accuracy of manually reconstructed faces can vary depending on a witness's ability to remember facial characteristics and the artist's interpretation of the provided information. To address these limitations, this project proposes an artificial intelligence-based forensic facial reconstruction system that generates realistic facial representations using two primary input modalities: textual descriptions provided by witnesses and hand-drawn facial sketches. The proposed system integrates generative artificial intelligence techniques, particularly diffusion-based models and image-to-image translation, to produce facial representations that align with the available input information. Textual descriptions are processed through an input standardization module that converts unstructured witness statements into structured facial attributes, such as face shape, skin tone, eye characteristics, nose structure, hairstyle, and other distinguishing features. This structured representation helps reduce ambiguity and provides more controlled input for the face generation pipeline. Hand-drawn facial sketches are processed using image preprocessing techniques, including edge detection, to extract important facial structures. These structural features are then used to guide the generation process, helping the generated output maintain consistency with the original sketch. The system uses Stable Diffusion as its primary generative backbone, supported by conditioning mechanisms such as CLIP and ControlNet. CLIP converts textual descriptions into semantic representations, while ControlNet provides structural guidance from facial sketches. Additionally, Low-Rank Adaptation (LoRA) is used to adapt the pretrained diffusion model to Indian facial characteristics using a selected facial image dataset. This parameter-efficient fine-tuning approach enables domain-specific adaptation without requiring the entire model to be retrained, thereby reducing computational requirements. To improve the practical utility of the system, a face recognition module based on deep facial embedding models is incorporated into the proposed architecture. The module extracts numerical representations, known as face embeddings, from generated facial images and compares them with embeddings of faces stored in a database. Similarity metrics are used to produce ranked candidate matches, helping investigators narrow down potential identities for further examination. These similarity scores are intended to support investigation rather than establish a person's identity conclusively. The system also supports iterative refinement, allowing investigators to modify textual attributes, adjust sketch details, review generated outputs, and produce revised facial representations based on their observations. This interactive approach provides greater flexibility and allows the reconstruction to evolve as additional descriptive information becomes available. Overall, the proposed framework aims to make forensic facial reconstruction more systematic, controllable, and efficient. It combines generative AI, facial analysis, and interactive refinement to assist investigators in developing facial representations from witness descriptions and sketches. The system is designed as an assistive decision-support tool, with generated representations serving as approximations that require expert forensic evaluation before being considered in an investigation.",
+      "github": "https://github.com/atharv1912/final_year_major_project",
+      "ppt": "https://drive.google.com/file/d/1W_FxBm6SM8ygQL0HSqFelgp6aJmS4gdm/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/s8E2vdyMA08",
+      "domain": "Multimodal AI",
+      "sdg_goals": [
+        "SDG 9",
+        "SDG 12",
+        "SDG 16"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 15,
+      "title": "NeuraCare: AI-Based Mental Health Disease Prediction",
+      "member1": "Dhruv Makhija",
+      "member2": "Sarvesh Wattamwar",
+      "member3": "Mayur Jagwani",
+      "member4": "",
+      "guide": "Mrs. Neeta Chavan",
+      "coguide": "",
+      "description": "Many people struggle with depression, anxiety and stress but do not get help early. Counselors are few, and many people feel shy to ask for help. NeuraCare is a web platform that provides private and low-cost mental health screening. It is a screening aid, not a medical diagnosis. A user can sign in or continue as a guest, answer a short questionnaire, report their sleep patterns, and write a few lines about how they feel. NeuraCare then displays Low, Moderate or High risk levels for depression, anxiety and stress, along with a sleep score. The platform uses different AI models. Three XGBoost models, one for each condition, are trained on a public DASS-42 survey dataset to predict severity based on questionnaire answers. A DistilBERT model, further trained on the GoEmotions dataset, analyses the written note and identifies emotions such as sadness, fear, anger and joy. A weighted fusion step combines these results with the sleep score to make small adjustments to the questionnaire-based results. SHAP explains which answers increased or decreased each risk level, and the results page displays the information using simple charts. A small language model generates friendly suggestions, such as breathing exercises and healthy sleep habits. Emergency support information is displayed through fixed safety messages rather than AI-generated text. The system uses Next.js for the frontend, Node.js and Express for the backend, MongoDB for storing user data, and Python FastAPI for running the AI models. Users can view their previous screening results. A clinician dashboard allows clinicians to view patient risk levels and their main contributing factors and export reports. If the AI service is unavailable, a rule-based backup helps keep the application working. We also understand the limitations of our system. The training labels come from DASS-42 scoring rules rather than doctors, so the models mainly learn to reproduce those scoring patterns. The emotion model is trained on Reddit text, and the fusion weights are manually selected and have not yet been fully tested. Future improvements include testing with real users after obtaining proper consent, validating the fusion method, using the official 42 DASS questions in the application, and adding a chatbot that asks follow-up questions. NeuraCare aims to make mental health screening easier to access, understand and trust.",
+      "github": "https://github.com/Dhruv0531/NeuraCare",
+      "ppt": "https://drive.google.com/file/d/14xFvUyqFSbFpSjLr-CiLMddWiYHI2EUh/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/PcLnM3cA4Ac",
+      "domain": "Multimodal AI",
+      "sdg_goals": [
+        "SDG 3",
+        "SDG 9",
+        "SDG 10"
+      ],
+      "Fundings Received": false
+    },
+    {
+      "grpno": 16,
+      "title": "MEDRAG - VLM: A Multimodal Vision Language System for Clinical Reporting",
+      "member1": "Amey Suresh Vichave",
+      "member2": "Pyush Kirti Mehta",
+      "member3": "Soham Gopal Tejwani",
+      "member4": "",
+      "guide": "Mr. Anil Ahir",
+      "coguide": "",
+      "description": "Chest X-rays are among the most frequently performed diagnostic examinations, but writing a radiology report for each one still takes a trained radiologist's time and expertise. In high-volume and resource-constrained settings such as India, the gap between imaging demand and the number of available radiologists delays diagnosis and treatment. Automated report generation can help, but only if the generated reports are accurate, specific to the patient, and safe to review.\n\nOur Project-I prototype, MEDRAG-VLM, combined a BioGPT language model fine-tuned with LoRA and a FAISS-based retrieval-augmented generation (RAG) module. Evaluation showed a critical weakness: the generator never actually used the image. Its retriever was queried with a fixed string, so it produced an almost identical report for every patient. Only 0.5% of its reports were unique, its hallucination rate was 97.5%, and its specificity was 0%. It was also assessed only with lexical metrics such as BLEU and ROUGE, which cannot measure clinical correctness.\n\nThis project presents MEDRAG-VLM v2, a redesigned multimodal clinical reporting system built on Microsoft's MAIRA-2, a radiology-specific vision-language model. MAIRA-2 pairs a RAD-DINO image encoder with a Vicuna-7B decoder. The system reads both the frontal and lateral chest X-rays together with the study's clinical indication, technique and comparison, and generates the Findings section. It can also produce grounded reports in which each finding is linked to a bounding box on the image, so radiologists can verify where a finding comes from. The Impression section is produced by an improved RAG module. MiniLM embeddings and a FAISS index retrieve the most similar past reports, and the system selects a real radiologist-written impression whose pathology labels agree with the new findings. A separate RAD-DINO image index retrieves visually similar past cases for reference.\n\nTo measure improvement fairly, we faithfully reproduced the existing system and evaluated both systems on the same 200 held-out patients from the IU X-Ray dataset, with MAIRA-2 run zero-shot so there is no train-test leakage. The evaluation framework goes beyond lexical scores. It adds CheXbert-F1, RadGraph-F1, per-pathology F1, hallucination and omission rates, triage sensitivity and specificity, image dependence, latency, and bootstrap confidence intervals with paired significance tests.\n\nMEDRAG-VLM v2 improved on the existing system across every major dimension:\n\n• ROUGE-L improved from 0.177 to 0.288, and BERTScore from 0.191 to 0.351.\n• CheXbert-F1 rose from 0.053 to 0.492, and pathology F1 from 0.022 to 0.621.\n• The hallucination rate fell from 97.5% to 16.5%.\n• Specificity rose from 0% to 91%.\n• Unique, patient-specific reports rose from 0.5% to 82%.\n\nThese improvements are statistically significant (p < 0.001). Ablation studies quantify the contribution of the lateral view and the clinical indication. Report generation takes about 10 seconds per report on a T4 GPU, within the 15-second requirement.\n\nThe system is delivered as a web application. Radiologists can draft reports with highlighted finding locations, compare them side by side with the old system, approve, edit or reject drafts, view an evaluation dashboard, and consult a full audit history. MEDRAG-VLM v2 is intended as a decision-support tool that assists radiologists rather than replacing them. Every draft is marked for mandatory radiologist review.",
+      "github": "https://github.com/PyushMehta/medrag-vlm.git",
+      "ppt": "https://drive.google.com/file/d/1MhrjFvXehwDv0-vatMFjUcenDcJDmr6k/view?usp=drive_link",
+      "demo": "https://www.youtube.com/embed/PA7PO3VMxJs",
+      "domain": "Multimodal AI",
+      "sdg_goals": [
+        "SDG 3",
+        "SDG 9",
+        "SDG 10"
+      ],
+      "Fundings Received": false
+    }
+  ],
   "D16ADB": [
     {
       "grpno": 1,

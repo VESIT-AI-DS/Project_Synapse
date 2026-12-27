@@ -34,9 +34,13 @@ export default function ProjectTable({ selectedYear, onYearChange }: ProjectTabl
 
   const hasDivision = yearProjects.some((p) => p.division);
 
-  const filteredProjects = selectedDomain ? yearProjects.filter((p) => p.domain?.includes(selectedDomain)) : yearProjects;
+  const filteredProjects = selectedDomain
+    ? yearProjects.filter((p) => p.domain?.trim().toLowerCase().includes(selectedDomain.toLowerCase()))
+    : yearProjects;
 
-  const availableDomains = Array.from(new Set(yearProjects.map((p) => p.domain))).filter(Boolean);
+  const availableDomains = Array.from(
+    new Set(yearProjects.map((p) => p.domain?.trim()).filter((domain): domain is string => Boolean(domain))),
+  ).sort((a, b) => a.localeCompare(b));
 
   const colCount = hasDivision ? 5 : 4;
 
@@ -74,31 +78,36 @@ export default function ProjectTable({ selectedYear, onYearChange }: ProjectTabl
             <table className="w-full">
               {/* Header */}
               <thead>
-                <tr className="bg-slate-100 text-sm uppercase text-slate-600">
-                  <th className="px-6 py-4">#</th>
-                  {hasDivision && <th className="px-6 py-4">Division</th>}
+                <tr className="bg-slate-100 text-sm uppercase text-slate-600 text-left">
+                  <th className="px-6 py-4 w-14 text-center">#</th>
+                  {hasDivision && <th className="px-6 py-4 w-28 whitespace-nowrap">Division</th>}
                   <th className="px-6 py-4">Title</th>
 
-                  
-
-                  <th className="px-6 py-4">
-                    Domain
-                    <select value={selectedDomain} onChange={(e) => setSelectedDomain(e.target.value)} className="ml-2 border px-2 py-1 rounded">
-                      <option value="">All</option>
-                      {availableDomains.map((domain) => (
-                        <option key={domain} value={domain}>
-                          {domain}
-                        </option>
-                      ))}
-                    </select>
+                  <th className="px-6 py-4 w-56">
+                    <div className="flex flex-col gap-1.5">
+                      <span>Domain</span>
+                      <select
+                        value={selectedDomain}
+                        onChange={(e) => setSelectedDomain(e.target.value)}
+                        className="w-full max-w-[200px] truncate border border-slate-300 bg-white px-2.5 py-1.5 rounded-md text-xs normal-case font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        title={selectedDomain || "All domains"}
+                      >
+                        <option value="">All</option>
+                        {availableDomains.map((domain) => (
+                          <option key={domain} value={domain}>
+                            {domain}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </th>
 
-                  <th className="px-6 py-4">Guide</th>
+                  <th className="px-6 py-4 w-48 whitespace-nowrap">Guide</th>
                 </tr>
               </thead>
 
               {/* Body */}
-              <tbody>
+              <tbody className="divide-y divide-slate-100 text-left">
                 {filteredProjects.length > 0 ? (
                   filteredProjects.map((project) => (
                     <tr
@@ -112,15 +121,13 @@ export default function ProjectTable({ selectedYear, onYearChange }: ProjectTabl
                         )
                       }
                     >
-                      <td className="px-6 py-4">{project.grpno}</td>
-                      {hasDivision && <td className="px-6 py-4">{project.division || "-"}</td>}
+                      <td className="px-6 py-4 text-center">{project.grpno}</td>
+                      {hasDivision && <td className="px-6 py-4 whitespace-nowrap">{project.division || "-"}</td>}
                       <td className="px-6 py-4">{project.title}</td>
 
-                      
+                      <td className="px-6 py-4">{project.domain?.trim() || "General"}</td>
 
-                      <td className="px-6 py-4">{project.domain || "General"}</td>
-
-                      <td className="px-6 py-4">{project.guide || "-"}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">{project.guide || "-"}</td>
                     </tr>
                   ))
                 ) : (
